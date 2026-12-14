@@ -1,3 +1,6 @@
 [submodule "vendor/MoneyPrinterTurbo"]
 	path = vendor/MoneyPrinterTurbo
 	url = https://github.com/harry0703/MoneyPrinterTurbo
+[submodule "vendor/hyperframes"]
+	path = vendor/hyperframes
+	url = https://github.com/heygen-com/hyperframes
