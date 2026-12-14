@@ -127,34 +127,51 @@ const BiryaniPot: React.FC<{ x: number; y: number; w: number; f: number; lid?: n
 );
 
 // ------------------------------------------------------------------ scenes
+// Scene ids match stories/owner-biryani/story.json. Line indexes (since(c, i)) are
+// the scene's dialogue lines in order.
+
+const Sofa: React.FC = () => (
+  <>
+    <div style={{ position: "absolute", left: 90, top: 200, width: 330, height: 420, background: "linear-gradient(#8FD3FF,#D9F1FF)", border: "18px solid #fff", borderRadius: 12 }} />
+    <div style={{ position: "absolute", left: 247, top: 200, width: 16, height: 456, background: "#fff" }} />
+    <Floor color="#D6A777" y={1150} />
+    <div style={{ position: "absolute", left: 80, top: 900, width: 920, height: 330, background: "#2D7A78", borderRadius: "70px 70px 30px 30px" }} />
+    <div style={{ position: "absolute", left: 40, top: 1020, width: 1000, height: 230, background: "#256664", borderRadius: 40 }} />
+  </>
+);
+
+const Phone: React.FC<{ x: number; y: number; w: number; children?: React.ReactNode; style?: React.CSSProperties }> = ({ x, y, w, children, style }) => (
+  <div style={{ position: "absolute", left: x, top: y, width: w, height: w * 2, borderRadius: w * 0.12, background: "#1B1B1F", padding: w * 0.05, boxShadow: "0 20px 50px rgba(0,0,0,.35)", ...style }}>
+    <div style={{ width: "100%", height: "100%", borderRadius: w * 0.08, background: "#fff", overflow: "hidden", position: "relative" }}>{children}</div>
+  </div>
+);
 
 const SceneCraving: React.FC<{ c: Ctx }> = ({ c }) => {
-  const bubble = pop(c, c.lt - 0.4, 14);
-  const q = pop(c, since(c, 1) - 0.8, 14);
+  const scroll = interpolate(c.lt, [0.2, 1.3], [0, 760], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (x) => 1 - (1 - x) ** 3 });
+  const found = pop(c, c.lt - 1.4, 14);
+  const posts = ["#FFD3B6", "#C7E9F1", "BIRYANI", "#E6D3F5", "#D5F0C7"];
   return (
     <AbsoluteFill style={{ background: "linear-gradient(#FCE9D2, #F7D9B5)" }}>
-      {/* window */}
-      <div style={{ position: "absolute", left: 90, top: 200, width: 330, height: 420, background: "linear-gradient(#8FD3FF,#D9F1FF)", border: "18px solid #fff", borderRadius: 12 }} />
-      <div style={{ position: "absolute", left: 247, top: 200, width: 16, height: 456, background: "#fff" }} />
-      {/* frame + plant */}
-      <div style={{ position: "absolute", left: 700, top: 260, width: 230, height: 170, background: "#fff", border: "14px solid #B07A4A", borderRadius: 6 }}>
-        <div style={{ margin: 20, height: 100, background: "linear-gradient(#FFB36B,#E1306C)", borderRadius: 4 }} />
-      </div>
-      <Floor color="#D6A777" y={1150} />
-      {/* sofa */}
-      <div style={{ position: "absolute", left: 80, top: 900, width: 920, height: 330, background: "#2D7A78", borderRadius: "70px 70px 30px 30px" }} />
-      <div style={{ position: "absolute", left: 40, top: 1020, width: 1000, height: 230, background: "#256664", borderRadius: 40 }} />
-      <Character id="rina" frame={c.f} size={560} x={540} y={560} mouth={mouthOf(c, "rina")} look={c.lt > 3 ? -0.6 : 0} />
-      {/* thought bubble with biryani */}
-      <div style={{ position: "absolute", left: 560, top: 120, width: 440, height: 300, transform: `scale(${bubble})`, transformOrigin: "20% 100%" }}>
-        <div style={{ position: "absolute", inset: 0, background: "#fff", borderRadius: "50%", boxShadow: "0 10px 30px rgba(0,0,0,.15)" }} />
-        <div style={{ position: "absolute", left: 10, top: 300, width: 50, height: 50, background: "#fff", borderRadius: "50%" }} />
-        <div style={{ position: "absolute", left: -20, top: 370, width: 28, height: 28, background: "#fff", borderRadius: "50%" }} />
-        <BiryaniPot x={220} y={70} w={280} f={c.f} steam />
-        {q > 0.01 && (
-          <div style={{ position: "absolute", right: 10, top: -30, fontSize: 130, color: PINK, transform: `scale(${q}) rotate(12deg)`, fontWeight: 700 }}>?</div>
-        )}
-      </div>
+      <Sofa />
+      <Character id="rina" frame={c.f} size={520} x={330} y={640} mouth={0} look={1} smile={c.lt > 1.4}
+        hand={{ x: 330, y: 400, side: "right" }} />
+      <Phone x={560} y={330} w={420} style={{ transform: `rotate(4deg) scale(${1 + found * 0.06})` }}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: -scroll + 40 }}>
+          {posts.map((p, i) => (
+            <div key={i} style={{ margin: "0 20px 24px", height: 360, borderRadius: 20, background: p === "BIRYANI" ? "#FFF3DC" : p, position: "relative", overflow: "hidden" }}>
+              {p === "BIRYANI" && (
+                <>
+                  <BiryaniPot x={170} y={60} w={300} f={c.f} lid={1} />
+                  <div style={{ position: "absolute", left: 20, bottom: 14, fontSize: 40, color: PINK }}>❤ ১২হা</div>
+                </>
+              )}
+            </div>
+          ))}
+        </div>
+      </Phone>
+      {found > 0.01 && (
+        <div style={{ position: "absolute", left: 640, top: 250, fontSize: 110, transform: `scale(${found})` }}>😍</div>
+      )}
     </AbsoluteFill>
   );
 };
@@ -166,10 +183,11 @@ const SceneCall: React.FC<{ c: Ctx }> = ({ c }) => {
   const ringing = c.lt < 2.0;
   const tw = 500;
   const th = 330;
+  const allSay = since(c, 3) - 0.6; // narrator: "everyone named the same rice"
   return (
     <AbsoluteFill style={{ background: "#14161C" }}>
       <div style={{ position: "absolute", top: 60, width: W, textAlign: "center", color: "#fff", fontSize: 44 }}>
-        {ringing ? "📞 গ্রুপ ভিডিও কল…" : "গ্রুপ ভিডিও কল • ৮ জন"}
+        {ringing ? "📞 বন্ধুদের কল করা হচ্ছে…" : "গ্রুপ কল • ৮ জন"}
       </div>
       {CALL_ORDER.map((who, i) => {
         const col = i % 2;
@@ -178,8 +196,8 @@ const SceneCall: React.FC<{ c: Ctx }> = ({ c }) => {
         const y = 140 + row * (th + 20);
         const joined = pop(c, c.lt - 0.15 - i * 0.2, 10);
         const talk = speaking(c, who);
-        const myLine = c.lines.findIndex((l) => l.who === who && l.text.includes("OWNER"));
-        const showBag = myLine >= 0 && since(c, myLine) > 0.3 && who !== "rina";
+        const ownLine = c.lines.findIndex((l) => l.who === who && l.text.includes("OWNER"));
+        const bagAt = who === "rina" ? 1e9 : ownLine >= 0 ? since(c, ownLine) - 0.4 : allSay - i * 0.12;
         return (
           <div key={who} style={{
             position: "absolute", left: x, top: y, width: tw, height: th, borderRadius: 28, overflow: "hidden",
@@ -188,9 +206,9 @@ const SceneCall: React.FC<{ c: Ctx }> = ({ c }) => {
           }}>
             <Character id={who} frame={c.f} size={280} x={tw / 2} y={40} mouth={mouthOf(c, who)} />
             <div style={{ position: "absolute", left: 16, bottom: 14, padding: "4px 16px", borderRadius: 14, background: "rgba(0,0,0,.55)", color: "#fff", fontSize: 30 }}>
-              {CAST && c.tl.characters[who].name}
+              {c.tl.characters[who].name}
             </div>
-            {showBag && <Bag c={c} x={tw - 80} y={th - 120} w={110} rot={8} style={{ transform: `rotate(8deg) scale(${pop(c, since(c, myLine) - 0.3, 10)})` }} />}
+            {bagAt > 0 && <Bag c={c} x={tw - 80} y={th - 120} w={110} style={{ transform: `rotate(8deg) scale(${pop(c, bagAt, 10)})` }} />}
           </div>
         );
       })}
@@ -201,17 +219,14 @@ const SceneCall: React.FC<{ c: Ctx }> = ({ c }) => {
   );
 };
 
-const SceneWalk: React.FC<{ c: Ctx }> = ({ c }) => {
-  const dur = c.scene.end - c.scene.start;
-  const scroll = c.lt * 260;
-  const shop = interpolate(c.lt, [dur - 2.4, dur], [W + 200, 560], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const bob = Math.abs(Math.sin(c.lt * Math.PI / 0.46)) * 14;
-  const buildings = [ "#F4B183", "#9DC3E6", "#C5E0B4", "#FFD966", "#F8CBAD", "#B4C7E7" ];
+const Street: React.FC<{ lt: number; dir?: 1 | -1; children?: React.ReactNode }> = ({ lt, dir = 1, children }) => {
+  const scroll = lt * 260 * dir;
+  const buildings = ["#F4B183", "#9DC3E6", "#C5E0B4", "#FFD966", "#F8CBAD", "#B4C7E7"];
   return (
     <AbsoluteFill style={{ background: "linear-gradient(#7CC8FF, #DFF3FF 60%)" }}>
       <div style={{ position: "absolute", left: 760, top: 160, width: 140, height: 140, borderRadius: "50%", background: "#FFE27A", boxShadow: "0 0 80px #FFE27A" }} />
       {Array.from({ length: 10 }).map((_, i) => {
-        const x = ((i * 300 - scroll * 0.5) % 3000 + 3000) % 3000 - 300;
+        const x = (((i * 300 - scroll * 0.5) % 3000) + 3000) % 3000 - 300;
         const h = 500 + ((i * 137) % 300);
         return (
           <div key={i} style={{ position: "absolute", left: x, top: 1150 - h, width: 260, height: h, background: buildings[i % 6], borderRadius: "10px 10px 0 0" }}>
@@ -224,19 +239,35 @@ const SceneWalk: React.FC<{ c: Ctx }> = ({ c }) => {
           </div>
         );
       })}
-      {/* supermarket arriving */}
-      <div style={{ position: "absolute", left: shop, top: 520, width: 700, height: 630, background: "#fff", borderRadius: "16px 16px 0 0", boxShadow: "0 10px 30px rgba(0,0,0,.2)" }}>
-        <div style={{ height: 130, background: GREEN, color: "#fff", fontSize: 72, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "16px 16px 0 0" }}>সুপারমার্কেট</div>
-        <div style={{ height: 40, background: "repeating-linear-gradient(90deg,#E1306C 0 60px,#fff 60px 120px)" }} />
-        <div style={{ position: "absolute", left: 250, bottom: 0, width: 200, height: 330, background: "#BFE6FF", border: "10px solid #888" }} />
-      </div>
+      {children}
       <Floor color="#9A9A9A" y={1150} />
       <div style={{ position: "absolute", left: 0, top: 1150, width: W, height: 30, background: "#BDBDBD" }} />
       {Array.from({ length: 8 }).map((_, i) => (
-        <div key={i} style={{ position: "absolute", left: ((i * 200 - scroll) % 1600 + 1600) % 1600 - 200, top: 1300, width: 120, height: 20, background: "#fff", opacity: 0.7 }} />
+        <div key={i} style={{ position: "absolute", left: (((i * 200 - scroll) % 1600) + 1600) % 1600 - 200, top: 1300, width: 120, height: 20, background: "#fff", opacity: 0.7 }} />
       ))}
-      <Character id="rina" frame={c.f} size={600} x={420} y={560 - bob} mouth={mouthOf(c, "rina")} look={1} />
     </AbsoluteFill>
+  );
+};
+
+const SceneWalk: React.FC<{ c: Ctx }> = ({ c }) => {
+  const dur = c.scene.end - c.scene.start;
+  const shop = interpolate(c.lt, [dur - 3.2, dur - 1.0], [W + 200, 190], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const walking = c.lt < dur - 1.3;
+  const bob = walking ? Math.abs(Math.sin((c.lt * Math.PI) / 0.46)) * 14 : 0;
+  const enter = interpolate(c.lt, [dur - 1.1, dur - 0.2], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <Street lt={Math.min(c.lt, dur - 1.3)}>
+      <div style={{ position: "absolute", left: shop, top: 520, width: 700, height: 630, background: "#fff", borderRadius: "16px 16px 0 0", boxShadow: "0 10px 30px rgba(0,0,0,.2)" }}>
+        <div style={{ height: 130, background: GREEN, color: "#fff", fontSize: 72, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "16px 16px 0 0" }}>সুপারমার্কেট</div>
+        <div style={{ height: 40, background: "repeating-linear-gradient(90deg,#E1306C 0 60px,#fff 60px 120px)" }} />
+        <div style={{ position: "absolute", left: 250, bottom: 0, width: 200, height: 330, background: "#BFE6FF", border: "10px solid #888" }}>
+          <div style={{ position: "absolute", left: 0, top: 0, width: `${50 - enter * 45}%`, height: "100%", background: "#9CD3F5", borderRight: "4px solid #888" }} />
+          <div style={{ position: "absolute", right: 0, top: 0, width: `${50 - enter * 45}%`, height: "100%", background: "#9CD3F5", borderLeft: "4px solid #888" }} />
+        </div>
+      </div>
+      <Character id="rina" frame={c.f} size={600} x={interpolate(enter, [0, 1], [420, 540])} y={560 - bob} mouth={0} look={1}
+        style={{ opacity: 1 - enter * 0.9, transform: `scale(${1 - enter * 0.55})`, transformOrigin: "50% 30%" }} />
+    </Street>
   );
 };
 
@@ -254,58 +285,81 @@ const Shelf: React.FC<{ y: number; children?: React.ReactNode; colors: string[] 
   </>
 );
 
+const Cart: React.FC<{ x: number; y: number; children?: React.ReactNode }> = ({ x, y, children }) => (
+  <div style={{ position: "absolute", left: x, top: y, width: 380, height: 360 }}>
+    {children}
+    <svg viewBox="0 0 380 360" width={380} height={360} style={{ position: "absolute", left: 0, top: 0 }}>
+      <path d="M10 40 L60 40 L100 250 L330 250 L360 90 L75 90" stroke="#55606B" strokeWidth="14" fill="rgba(160,175,190,.35)" strokeLinejoin="round" />
+      {[130, 180, 230, 280].map((xx) => <line key={xx} x1={xx} y1="92" x2={xx - 5} y2="248" stroke="#7D8894" strokeWidth="6" />)}
+      <circle cx="130" cy="300" r="26" fill="#333" />
+      <circle cx="300" cy="300" r="26" fill="#333" />
+    </svg>
+  </div>
+);
+
 const SceneShelf: React.FC<{ c: Ctx }> = ({ c }) => {
-  const pointT = since(c, 2);
-  const gotT = since(c, 3);
-  const glow = pointT > 0 ? 0.6 + 0.4 * Math.sin(c.f / 4) : 0;
-  const taken = gotT > -0.1;
-  const lift = pop(c, gotT + 0.1, 14);
+  const found = since(c, 0);
+  const lineEnd = c.lines[0] ? c.t - c.lines[0].end : -1;
+  const glow = found > -0.3 ? 0.6 + 0.4 * Math.sin(c.f / 4) : 0;
+  const pan = interpolate(c.lt, [0, 2.4], [-260, 0], { extrapolateRight: "clamp", easing: (x) => 1 - (1 - x) ** 2 });
+  const grab = lineEnd > 0.2; // picks up the bag and looks at it
+  const toCart = interpolate(lineEnd, [1.1, 1.45], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const lift = pop(c, lineEnd - 0.2, 12);
   return (
     <AbsoluteFill style={{ background: "#F3F5F7" }}>
       <div style={{ position: "absolute", left: 0, top: 0, width: W, height: 120, background: GREEN, color: "#fff", fontSize: 50, display: "flex", alignItems: "center", justifyContent: "center" }}>চাল • ডাল • মশলা</div>
-      <Shelf y={150} colors={["#E57373", "#FFB74D", "#4DB6AC", "#9575CD", "#F06292", "#64B5F6", "#AED581"]} />
-      <Shelf y={480} colors={["#FFD54F", "#A1887F"]}>
-        {[0, 1, 2, 3].map((i) => (
-          (taken && i === 1) ? null : <Bag key={i} c={c} x={420 + i * 160} y={140} w={150} glow={glow} />
-        ))}
-      </Shelf>
+      <div style={{ position: "absolute", left: pan, top: 0, width: W + 300, height: 820 }}>
+        <Shelf y={150} colors={["#E57373", "#FFB74D", "#4DB6AC", "#9575CD", "#F06292", "#64B5F6", "#AED581", "#FFD54F", "#4DB6AC"]} />
+        <Shelf y={480} colors={["#FFD54F", "#A1887F"]}>
+          {[0, 1, 2, 3].map((i) => ((grab && i === 1) ? null : <Bag key={i} c={c} x={420 + i * 160} y={140} w={150} glow={glow} />))}
+        </Shelf>
+      </div>
       <Floor color="#DCDFE3" y={800} />
-      <Character id="jashim" frame={c.f} size={520} x={270} y={820} mouth={mouthOf(c, "jashim")} look={1}
-        hand={pointT > 0 ? { x: 360, y: 200, side: "right" } : undefined} />
-      <Character id="rina" frame={c.f} size={560} x={790} y={790} mouth={mouthOf(c, "rina")} look={pointT > 0 && gotT < 0 ? -0.8 : -0.4}
-        hand={taken ? { x: 120, y: 330, side: "left" } : undefined}>
-        {taken && <Bag c={c} x={95} y={interpolate(lift, [0, 1], [-200, 300])} w={190} rot={-8} />}
+      <Character id="jashim" frame={c.f} size={300} x={130} y={860} mouth={0} look={1} />
+      <Character id="rina" frame={c.f} size={600} x={560} y={790} mouth={mouthOf(c, "rina")} look={found > -0.3 && !grab ? -0.6 : 0.3}
+        hand={grab && toCart < 1 ? { x: 330, y: 300, side: "right" } : undefined}>
+        {grab && toCart < 1 && (
+          <Bag c={c} x={interpolate(toCart, [0, 1], [500, 640])} y={interpolate(toCart, [0, 1], [interpolate(lift, [0, 1], [-260, 330]), 640])} w={200} rot={8} />
+        )}
       </Character>
+      <Cart x={680} y={1170}>
+        {toCart >= 1 && <Bag c={c} x={210} y={120} w={170} rot={-6} />}
+      </Cart>
     </AbsoluteFill>
   );
 };
 
-const SceneCheckout: React.FC<{ c: Ctx }> = ({ c }) => {
-  const payT = since(c, 1);
-  const kaching = c.lines[1] ? c.t - (c.lines[1].end + 0.1) : -1;
-  const note = payT > 0 ? interpolate(payT, [0, 0.8], [0, 1], { extrapolateRight: "clamp" }) : 0;
+const ScenePayHome: React.FC<{ c: Ctx }> = ({ c }) => {
+  const atCounter = c.lt < 2.3;
+  if (atCounter) {
+    const paid = c.lt > 1.1;
+    const pay = c.lt > 0.5 && c.lt < 1.4;
+    return (
+      <AbsoluteFill style={{ background: "linear-gradient(#EAF6E6, #D6EBD0)" }}>
+        <div style={{ position: "absolute", left: 0, top: 0, width: W, height: 120, background: GREEN, color: "#fff", fontSize: 50, display: "flex", alignItems: "center", justifyContent: "center" }}>ক্যাশ কাউন্টার</div>
+        <Character id="karim" frame={c.f} size={500} x={290} y={330} mouth={0} look={1} />
+        <Character id="rina" frame={c.f} size={540} x={800} y={420} mouth={0} look={-1} hand={pay ? { x: 70, y: 380, side: "left" } : undefined}>
+          {pay && (
+            <div style={{ position: "absolute", left: -40, top: 470, width: 150, height: 80, background: "#7DBE6A", border: "5px solid #4E8C3E", borderRadius: 8, color: "#fff", fontSize: 44, textAlign: "center", transform: `rotate(-10deg) scale(${pop(c, c.lt - 0.5, 8)})` }}>$</div>
+          )}
+        </Character>
+        <div style={{ position: "absolute", left: 0, top: 1000, width: W, height: 100, background: "#5B6470" }} />
+        <div style={{ position: "absolute", left: 0, top: 1100, width: W, height: 820, background: "#7A8592" }} />
+        <div style={{ position: "absolute", left: 60, top: 820, width: 300, height: 190, background: "#2E3440", borderRadius: 16 }}>
+          <div style={{ margin: 24, height: 80, background: paid ? "#34D058" : "#88C0D0", borderRadius: 8, color: "#111", fontSize: 44, textAlign: "center", lineHeight: "80px" }}>{paid ? "PAID ✓" : "$ 0.00"}</div>
+        </div>
+        {paid && <div style={{ position: "absolute", left: 180, top: 700, fontSize: 70, color: "#F2C21B", transform: `scale(${pop(c, c.lt - 1.1, 8)})` }}>✦ ✦</div>}
+        <Bag c={c} x={680} y={900} w={200} rot={-4} />
+      </AbsoluteFill>
+    );
+  }
+  const wl = c.lt - 2.3;
+  const bob = Math.abs(Math.sin((wl * Math.PI) / 0.46)) * 14;
   return (
-    <AbsoluteFill style={{ background: "linear-gradient(#EAF6E6, #D6EBD0)" }}>
-      <div style={{ position: "absolute", left: 0, top: 0, width: W, height: 120, background: GREEN, color: "#fff", fontSize: 50, display: "flex", alignItems: "center", justifyContent: "center" }}>ক্যাশ কাউন্টার</div>
-      <Character id="karim" frame={c.f} size={500} x={290} y={330} mouth={mouthOf(c, "karim")} look={1} />
-      <Character id="rina" frame={c.f} size={540} x={800} y={420} mouth={mouthOf(c, "rina")} look={-1}
-        hand={payT > 0 && payT < 2.2 ? { x: 70, y: 380, side: "left" } : undefined}>
-        {payT > 0 && payT < 2.2 && (
-          <div style={{ position: "absolute", left: -10 - note * 40, top: 470, width: 150, height: 80, background: "#7DBE6A", border: "5px solid #4E8C3E", borderRadius: 8, color: "#fff", fontSize: 44, textAlign: "center", transform: `rotate(-10deg) scale(${pop(c, payT, 8)})` }}>$</div>
-        )}
-      </Character>
-      {/* counter */}
-      <div style={{ position: "absolute", left: 0, top: 1000, width: W, height: 100, background: "#5B6470" }} />
-      <div style={{ position: "absolute", left: 0, top: 1100, width: W, height: 820, background: "#7A8592" }} />
-      {/* register */}
-      <div style={{ position: "absolute", left: 60, top: 820, width: 300, height: 190, background: "#2E3440", borderRadius: 16 }}>
-        <div style={{ margin: 24, height: 80, background: kaching > 0 ? "#34D058" : "#88C0D0", borderRadius: 8, color: "#111", fontSize: 44, textAlign: "center", lineHeight: "80px" }}>{kaching > 0 ? "PAID ✓" : "$ 0.00"}</div>
-      </div>
-      {kaching > 0 && kaching < 1 && (
-        <div style={{ position: "absolute", left: 180, top: 700, fontSize: 70, color: "#F2C21B", transform: `scale(${pop(c, kaching, 8)})` }}>✦ ✦</div>
-      )}
-      <Bag c={c} x={680} y={900} w={200} rot={-4} />
-    </AbsoluteFill>
+    <Street lt={wl} dir={-1}>
+      <Character id="rina" frame={c.f} size={600} x={600} y={560 - bob} mouth={0} look={-1} flip />
+      <Bag c={c} x={860} y={1060 - bob} w={240} rot={-6} />
+    </Street>
   );
 };
 
@@ -328,37 +382,95 @@ const Stove: React.FC<{ f: number }> = ({ f }) => (
   </>
 );
 
-const SceneCook: React.FC<{ c: Ctx }> = ({ c }) => {
-  const stir = Math.sin(c.lt * 4) * 40;
-  const pourOn = c.lt < 1.6;
+/** A big open palm with long basmati grains on it. */
+const RicePalm: React.FC<{ x: number; y: number; w: number; skin: string; grains: number }> = ({ x, y, w, skin, grains }) => (
+  <svg viewBox="0 0 400 300" width={w} height={w * 0.75} style={{ position: "absolute", left: x - w / 2, top: y, overflow: "visible" }}>
+    <path d="M40 300 Q30 200 90 150 L330 140 Q390 150 380 200 Q370 260 300 300Z" fill={skin} />
+    <ellipse cx="210" cy="170" rx="170" ry="70" fill={skin} />
+    <ellipse cx="210" cy="178" rx="130" ry="44" fill="rgba(0,0,0,.08)" />
+    {[0, 1, 2, 3].map((i) => <rect key={i} x={60 + i * 75} y={70 - (i === 1 || i === 2 ? 20 : 0)} width="56" height="110" rx="28" fill={skin} />)}
+    <rect x="330" y="140" width="50" height="100" rx="25" fill={skin} transform="rotate(-40 355 190)" />
+    {Array.from({ length: grains }).map((_, i) => (
+      <rect key={i} x={110 + ((i * 47) % 200)} y={150 + ((i * 23) % 50)} width="62" height="10" rx="5" fill="#FFFDF5" stroke="#E8E0C8" strokeWidth="1.5"
+        transform={`rotate(${((i * 29) % 50) - 25} ${140 + ((i * 47) % 200)} ${155 + ((i * 23) % 50)})`} />
+    ))}
+  </svg>
+);
+
+const PrepPanel: React.FC<{ c: Ctx; i: number; at: number; title: string; fade?: number; children: React.ReactNode }> = ({ c, i, at, title, fade = 0, children }) => {
+  const k = pop(c, at, 12) * (1 - fade);
+  return (
+    <div style={{ position: "absolute", left: 40 + (i % 2) * 520, top: 180 + Math.floor(i / 2) * 520, width: 480, height: 480, borderRadius: 40, background: "#fff", boxShadow: "0 14px 40px rgba(0,0,0,.18)", overflow: "hidden", transform: `scale(${k})`, opacity: k }}>
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 20, textAlign: "center", fontSize: 40, color: "#5A3A1A" }}>{title}</div>
+      {children}
+    </div>
+  );
+};
+
+const ScenePrep: React.FC<{ c: Ctx }> = ({ c }) => {
+  const vo = since(c, 1); // narrator: cooking starts
+  if (vo < -0.2) {
+    const grains = Math.round(interpolate(c.lt, [0.3, 1.3], [0, 14], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+    return (
+      <Kitchen>
+        <Character id="rina" frame={c.f} size={620} x={540} y={300} mouth={mouthOf(c, "rina")} look={0} />
+        <div style={{ position: "absolute", left: 0, top: 1100, width: W, height: 820, background: "#8C6A4F" }} />
+        <div style={{ position: "absolute", left: 0, top: 1080, width: W, height: 40, background: "#D9D4CC" }} />
+        <Bag c={c} x={880} y={960} w={230} rot={-10} />
+        <div style={{ position: "absolute", left: 790, top: 740, width: 170, height: 40, background: "#FFF6DF", borderRadius: 20, transform: "rotate(-10deg)", opacity: 0.9 }} />
+        <RicePalm x={500} y={830} w={560} skin={CAST.rina.skin} grains={grains} />
+      </Kitchen>
+    );
+  }
+  const knife = Math.abs(Math.sin(((vo - 1.2) * Math.PI) / 0.38)) * 40;
+  const potIn = pop(c, vo - 3.0, 14);
   return (
     <Kitchen>
-      <Character id="rina" frame={c.f} size={560} x={560} y={330} mouth={mouthOf(c, "rina")} look={-0.5}
-        hand={{ x: 40 + stir * 0.4, y: 440, side: "left" }}>
-        <div style={{ position: "absolute", left: 10 + stir * 0.5, top: 520, width: 18, height: 260, background: "#7A5230", borderRadius: 9, transform: `rotate(${-20 + stir * 0.2}deg)` }} />
-      </Character>
-      <Stove f={c.f} />
-      <BiryaniPot x={540} y={960} w={460} f={c.f} steam={!pourOn} />
-      <Bag c={c} x={900} y={1080} w={190} rot={6} />
-      {pourOn && (
-        <div style={{ position: "absolute", left: 470, top: 700, width: 14, height: 260, background: "repeating-linear-gradient(#fff 0 10px, #F3EEDC 10px 16px)", borderRadius: 7, opacity: 0.9 }} />
+      <PrepPanel c={c} i={0} at={vo} title="চাল ধোয়া" fade={potIn}>
+        <div style={{ position: "absolute", left: 60, top: 120, width: 360, height: 200, borderRadius: "0 0 180px 180px", background: "#7EC8E3", overflow: "hidden" }}>
+          {Array.from({ length: 16 }).map((_, i) => (
+            <div key={i} style={{ position: "absolute", left: 30 + ((i * 41) % 290), top: 30 + ((i * 19) % 90) + Math.sin(c.f / 5 + i) * 6, width: 50, height: 9, borderRadius: 5, background: "#fff", transform: `rotate(${(i * 23) % 50 - 25}deg)` }} />
+          ))}
+        </div>
+      </PrepPanel>
+      <PrepPanel c={c} i={1} at={vo - 1.0} title="পেঁয়াজ কাটা" fade={potIn}>
+        <div style={{ position: "absolute", left: 50, top: 230, width: 380, height: 90, borderRadius: 20, background: "#C8935A" }} />
+        <div style={{ position: "absolute", left: 90, top: 140, fontSize: 120 }}>🧅</div>
+        <div style={{ position: "absolute", left: 250, top: 60 + knife, width: 160, height: 40, background: "#D7DCE0", borderRadius: "0 20px 20px 0", transform: "rotate(-8deg)", boxShadow: "-50px 0 0 #333" }} />
+      </PrepPanel>
+      <PrepPanel c={c} i={2} at={vo - 1.8} title="মসলা" fade={potIn}>
+        {["#E0A030", "#C0392B", "#8E5A2B", "#F1C40F"].map((col, i) => (
+          <div key={i} style={{ position: "absolute", left: 50 + (i % 2) * 200, top: 50 + Math.floor(i / 2) * 150, width: 160, height: 120, borderRadius: "50%", background: "#fff", boxShadow: "inset 0 0 0 10px #EEE" }}>
+            <div style={{ margin: "26px 30px", height: 60, borderRadius: "50%", background: col }} />
+          </div>
+        ))}
+      </PrepPanel>
+      <PrepPanel c={c} i={3} at={vo - 2.4} title="মাংস" fade={potIn}>
+        <div style={{ position: "absolute", left: 100, top: 90, fontSize: 200 }}>🍗</div>
+      </PrepPanel>
+      {potIn > 0.01 && (
+        <div style={{ position: "absolute", inset: 0, transform: `translateY(${(1 - potIn) * 900}px)` }}>
+          <Stove f={c.f} />
+          <BiryaniPot x={540} y={900} w={560} f={c.f} lid={0} />
+        </div>
       )}
-      {/* spice icons */}
-      {["🧅", "🌶️", "🧄", "🍗"].map((e, i) => (
-        <div key={i} style={{ position: "absolute", left: 50, top: 560 + i * 130, fontSize: 90, opacity: c.lt > 1.6 + i * 0.6 ? 1 : 0, transform: `scale(${pop(c, c.lt - 1.6 - i * 0.6, 8)})` }}>{e}</div>
-      ))}
     </Kitchen>
   );
 };
 
 const SceneAroma: React.FC<{ c: Ctx }> = ({ c }) => {
   const lid = interpolate(c.lt, [0.3, 1.0], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const inLove = since(c, 0) > 0.6;
+  const burst = interpolate(c.lt, [0.4, 1.6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const vo = since(c, 1);
+  const inLove = c.lt > 1.2;
   return (
     <Kitchen>
-      <Character id="rina" frame={c.f} size={760} x={540} y={250} mouth={mouthOf(c, "rina")} eyesClosed={lid > 0.6} />
+      <Character id="rina" frame={c.f} size={760} x={540} y={250} mouth={mouthOf(c, "rina")} eyesClosed={lid > 0.6 && vo < 0} />
       <Stove f={c.f} />
       <BiryaniPot x={540} y={1000} w={560} f={c.f} lid={lid} steam={false} />
+      {lid > 0.2 && (
+        <Steam x={540} y={1060} f={c.f} n={6} scale={1.6 + burst * 0.6} color={`rgba(255,255,255,${0.55 + 0.3 * (1 - burst)})`} />
+      )}
       {lid > 0.3 && (
         <svg style={{ position: "absolute", left: 0, top: 0, width: W, height: H }} viewBox={`0 0 ${W} ${H}`}>
           {[0, 1, 2].map((i) => {
@@ -382,22 +494,21 @@ const SceneAroma: React.FC<{ c: Ctx }> = ({ c }) => {
 };
 
 const SceneInvite: React.FC<{ c: Ctx }> = ({ c }) => {
+  const caller = "arif";
   const reply = since(c, 1);
   return (
     <Kitchen>
-      <Character id="rina" frame={c.f} size={640} x={500} y={500} mouth={mouthOf(c, "rina")} look={0.6}
-        hand={{ x: 330, y: 220, side: "right" }}>
-        <div style={{ position: "absolute", left: 0.84 * 640 * 0.98 - 20, top: 0.42 * 640 * 1.0, width: 70, height: 130, background: "#222", borderRadius: 14, border: "5px solid #555", transform: "rotate(15deg)" }} />
+      <Character id="rina" frame={c.f} size={640} x={500} y={500} mouth={mouthOf(c, "rina")} look={0.6} hand={{ x: 330, y: 220, side: "right" }}>
+        <div style={{ position: "absolute", left: 0.84 * 640 * 0.98 - 20, top: 0.42 * 640, width: 70, height: 130, background: "#222", borderRadius: 14, border: "5px solid #555", transform: "rotate(15deg)" }} />
       </Character>
       <Stove f={c.f} />
       <BiryaniPot x={540} y={1000} w={480} f={c.f} />
-      {/* Mitu in a phone bubble */}
-      <div style={{ position: "absolute", left: 650, top: 120, width: 380, height: 380, borderRadius: "50%", overflow: "hidden", background: "#D8F3F0", border: "10px solid #fff", boxShadow: speaking(c, "mitu") ? "0 0 0 10px #34D058" : "0 10px 30px rgba(0,0,0,.2)", transform: `scale(${pop(c, c.lt - 0.2, 12)})` }}>
-        <Character id="mitu" frame={c.f} size={300} x={190} y={50} mouth={mouthOf(c, "mitu")} />
+      <div style={{ position: "absolute", left: 650, top: 120, width: 380, height: 380, borderRadius: "50%", overflow: "hidden", background: "#FFF4C8", border: "10px solid #fff", boxShadow: speaking(c, caller) ? "0 0 0 10px #34D058" : "0 10px 30px rgba(0,0,0,.2)", transform: `scale(${pop(c, c.lt - 0.2, 12)})` }}>
+        <Character id={caller} frame={c.f} size={300} x={190} y={50} mouth={mouthOf(c, caller)} />
       </div>
-      {reply > 0.2 && (
-        <div style={{ position: "absolute", left: 640, top: 520, display: "flex", gap: 10, transform: `scale(${pop(c, reply - 0.2, 10)})` }}>
-          {["rafi", "sathi", "nadia", "lipi", "sumon", "arif"].map((w) => (
+      {reply > 0.4 && (
+        <div style={{ position: "absolute", left: 640, top: 520, display: "flex", gap: 10, transform: `scale(${pop(c, reply - 0.4, 10)})` }}>
+          {["mitu", "rafi", "sathi", "nadia", "lipi", "sumon"].map((w) => (
             <div key={w} style={{ width: 62, height: 62, borderRadius: "50%", background: CAST_COLORS[w], border: "4px solid #fff", color: "#fff", fontSize: 30, display: "flex", alignItems: "center", justifyContent: "center" }}>👍</div>
           ))}
         </div>
@@ -406,84 +517,121 @@ const SceneInvite: React.FC<{ c: Ctx }> = ({ c }) => {
   );
 };
 
-const GUESTS = ["mitu", "sathi", "nadia", "lipi", "rafi", "sumon", "arif"];
+const DOOR_FRIENDS_BACK = ["sathi", "nadia", "lipi", "arif"];
+const DOOR_FRIENDS_FRONT = ["mitu", "rafi", "sumon"];
 
-const SceneArrive: React.FC<{ c: Ctx }> = ({ c }) => {
-  const open = interpolate(c.lt, [1.2, 1.8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+const Door: React.FC<{ c: Ctx }> = ({ c }) => {
+  const open = interpolate(c.lt, [1.3, 1.9], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ background: "#F7D9B5" }}>
       <div style={{ position: "absolute", left: 140, top: 160, width: 800, height: 1100, background: "#7FB6E8", border: "26px solid #8A5A35" }}>
-        {/* friends outside */}
         <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
-          {["sathi", "nadia", "lipi", "arif"].map((w, i) => (
-            <Character key={w} id={w} frame={c.f} size={250} x={110 + i * 185} y={210} mouth={mouthOf(c, w)} />
-          ))}
-          {["mitu", "rafi", "sumon"].map((w, i) => (
-            <Character key={w} id={w} frame={c.f} size={330} x={150 + i * 250} y={430} mouth={mouthOf(c, w)} />
-          ))}
+          {DOOR_FRIENDS_BACK.map((w, i) => <Character key={w} id={w} frame={c.f} size={250} x={110 + i * 185} y={210} />)}
+          {DOOR_FRIENDS_FRONT.map((w, i) => <Character key={w} id={w} frame={c.f} size={330} x={150 + i * 250} y={430} mouth={open > 0.5 ? 0.25 + 0.2 * Math.sin(c.f / 3 + i) : 0} />)}
         </div>
-        {/* door */}
         <div style={{ position: "absolute", left: 0, top: 0, width: 748, height: 1048, background: "#B5773F", transformOrigin: "0 50%", transform: `perspective(1600px) rotateY(${-open * 80}deg)`, boxShadow: "inset 0 0 0 20px #9A6232" }}>
           <div style={{ position: "absolute", right: 50, top: 520, width: 40, height: 40, borderRadius: "50%", background: "#F2C21B" }} />
         </div>
       </div>
       <Floor color="#C99A6A" y={1260} />
-      <Character id="rina" frame={c.f} size={520} x={900} y={1000} mouth={mouthOf(c, "rina")} look={-1} />
+      <Character id="rina" frame={c.f} size={520} x={900} y={1000} look={-1} />
     </AbsoluteFill>
   );
 };
 
-const SceneDinner: React.FC<{ c: Ctx }> = ({ c }) => {
-  const back = ["lipi", "nadia", "rina", "sumon"];
-  const front = ["sathi", "mitu", "rafi", "arif"];
+const BACK_ROW = ["lipi", "nadia", "rina", "sumon"];
+const FRONT_ROW = ["sathi", "mitu", "rafi", "arif"];
+const PLATES = [140, 400, 680, 940];
+
+/** Everyone at the dining table. `laugh` makes everyone laugh; `serve` animates sharing. */
+const Table: React.FC<{ c: Ctx; fill: number; laugh?: boolean; serve?: number }> = ({ c, fill, laugh, serve = 0 }) => {
+  const m = (w: string, i: number) => (laugh ? 0.3 + 0.25 * Math.abs(Math.sin(c.f / 3.2 + i * 1.7)) : mouthOf(c, w));
+  const spoonX = interpolate((serve * 0.7) % 3, [0, 1, 2, 3], [PLATES[0], PLATES[1], PLATES[2], PLATES[3]]);
   return (
     <AbsoluteFill style={{ background: "linear-gradient(#FBE3C5,#F3CFA3)" }}>
-      {/* lamp */}
       <div style={{ position: "absolute", left: 440, top: 0, width: 200, height: 160, background: "#F2C21B", borderRadius: "0 0 100px 100px", boxShadow: "0 40px 120px rgba(255,210,90,.8)" }} />
-      {back.map((w, i) => (
-        <Character key={w} id={w} frame={c.f} size={250} x={160 + i * 253} y={330} mouth={mouthOf(c, w)}
-          style={{ transform: `scale(${speaking(c, w) ? 1.08 : 1})`, transition: "none" }} />
-      ))}
-      {front.map((w, i) => (
-        <Character key={w} id={w} frame={c.f} size={290} x={140 + i * 266} y={560} mouth={mouthOf(c, w)}
+      {BACK_ROW.map((w, i) => (
+        <Character key={w} id={w} frame={c.f} size={250} x={160 + i * 253} y={330} mouth={m(w, i)} eyesClosed={laugh && i % 2 === 0}
           style={{ transform: `scale(${speaking(c, w) ? 1.08 : 1})` }} />
       ))}
-      {/* table */}
+      {FRONT_ROW.map((w, i) => (
+        <Character key={w} id={w} frame={c.f} size={290} x={140 + i * 266} y={560} mouth={m(w, i + 4)} eyesClosed={laugh && i % 2 === 1}
+          style={{ transform: `scale(${speaking(c, w) ? 1.08 : 1})` }} />
+      ))}
       <div style={{ position: "absolute", left: -40, top: 900, width: W + 80, height: 1100, background: "#8A5A35", borderRadius: "40px 40px 0 0" }} />
       <div style={{ position: "absolute", left: 0, top: 930, width: W, height: 990, background: "#F8F1E4", borderRadius: "30px 30px 0 0" }} />
-      {[140, 400, 680, 940].map((x, i) => (
-        <div key={i} style={{ position: "absolute", left: x - 90, top: 1020 + (i % 2) * 40, width: 180, height: 110, borderRadius: "50%", background: "#fff", boxShadow: "0 6px 0 #DDD, inset 0 0 0 14px #F3E9D6" }}>
-          <div style={{ margin: "30px 40px", height: 46, borderRadius: "50%", background: "#FFF1CC" }} />
-        </div>
-      ))}
+      {PLATES.map((x, i) => {
+        const k = interpolate(fill, [i * 0.2, i * 0.2 + 0.2], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+        return (
+          <div key={i} style={{ position: "absolute", left: x - 90, top: 1020 + (i % 2) * 40, width: 180, height: 110, borderRadius: "50%", background: "#fff", boxShadow: "0 6px 0 #DDD, inset 0 0 0 14px #F3E9D6" }}>
+            <div style={{ position: "absolute", left: 30, top: 18 - k * 14, width: 120, height: 50 + k * 20, borderRadius: "50%", background: "radial-gradient(#FFF8E6 40%, #F4B24A)", transform: `scale(${k})` }} />
+          </div>
+        );
+      })}
       <BiryaniPot x={540} y={1180} w={560} f={c.f} lid={1} />
+      {serve > 0 && (
+        <div style={{ position: "absolute", left: spoonX - 20, top: 960 - Math.abs(Math.sin(serve * 2.2)) * 60, width: 40, height: 170, borderRadius: 20, background: "linear-gradient(#C0C6CC,#8A9299)", transform: "rotate(25deg)" }} />
+      )}
       <Bag c={c} x={900} y={1520} w={200} rot={6} />
+    </AbsoluteFill>
+  );
+};
+
+const SceneGather: React.FC<{ c: Ctx }> = ({ c }) => {
+  if (c.lt < 3.0) return <Door c={c} />;
+  const lastEnd = c.lines.length ? c.lines[c.lines.length - 1].end : 1e9;
+  const after = c.t - lastEnd;
+  const fill = interpolate(c.lt, [3.0, 4.6], [0, 1], { extrapolateRight: "clamp" });
+  return <Table c={c} fill={fill} laugh={after > 0.2} serve={after > 0.2 ? after : c.lt < 4.8 ? c.lt - 3.0 : 0} />;
+};
+
+const SceneClosing: React.FC<{ c: Ctx }> = ({ c }) => {
+  const l = c.lines[0];
+  const mid = l ? (l.start + l.end) / 2 : c.scene.start + 3;
+  if (c.t < mid) {
+    const z = interpolate(c.t, [c.scene.start, mid], [1.15, 1.3]);
+    return (
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "50% 30%" }}>
+        <Table c={c} fill={1} laugh serve={c.lt} />
+      </AbsoluteFill>
+    );
+  }
+  const z = interpolate(c.t, [mid, c.scene.end], [1, 1.1]);
+  return (
+    <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 55%, #FFE7B8, #E8A25A)", transform: `scale(${z})` }}>
+      <div style={{ position: "absolute", left: 90, top: 1060, width: 900, height: 300, borderRadius: "50%", background: "#fff", boxShadow: "0 20px 0 #E6D6BC" }} />
+      <BiryaniPot x={540} y={620} w={900} f={c.f} lid={1} />
     </AbsoluteFill>
   );
 };
 
 const SceneEnd: React.FC<{ c: Ctx; phone: string; website: string }> = ({ c, phone, website }) => {
   const inBag = pop(c, c.lt, 18);
-  const t1 = pop(c, since(c, 0) + 0.1, 14);
-  const t2 = pop(c, since(c, 1), 14);
+  const t0 = pop(c, since(c, 0), 14);
+  const t1 = pop(c, since(c, 1), 14);
+  const t2 = pop(c, since(c, 2), 14);
   const shine = interpolate((c.lt * 0.6) % 1.6, [0, 1], [-400, 900], { extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 38%, #FFFFFF 0%, #EAF7D2 35%, ${LIME} 75%, ${GREEN} 100%)` }}>
       {Array.from({ length: 14 }).map((_, i) => (
-        <div key={i} style={{ position: "absolute", left: 540, top: 700, width: 1400, height: 60, background: "rgba(255,255,255,.18)", transformOrigin: "0 50%", transform: `rotate(${i * (360 / 14) + c.lt * 8}deg)` }} />
+        <div key={i} style={{ position: "absolute", left: 540, top: 640, width: 1400, height: 60, background: "rgba(255,255,255,.18)", transformOrigin: "0 50%", transform: `rotate(${i * (360 / 14) + c.lt * 8}deg)` }} />
       ))}
-      <div style={{ position: "absolute", left: 540 - 270, top: 180, width: 540, height: 540 * BAG_RATIO, transform: `scale(${inBag}) rotate(${(1 - inBag) * -12}deg)`, overflow: "hidden" }}>
-        <Bag c={c} x={270} y={(540 * BAG_RATIO) / 2} w={540} />
-        <div style={{ position: "absolute", left: shine, top: -200, width: 120, height: 1500, background: "linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)", transform: "rotate(20deg)", mixBlendMode: "screen" }} />
+      <div style={{ position: "absolute", top: 70, width: W, textAlign: "center", fontSize: 56, color: "#14532D", transform: `scale(${t0})`, textShadow: "0 3px 0 #fff" }}>
+        বিরিয়ানির সুবাসে, প্রিয়জনের ভালোবাসায়।
       </div>
-      <div style={{ position: "absolute", top: 1180, width: W, textAlign: "center", transform: `scale(${t1})` }}>
-        <div style={{ fontFamily: LATIN, fontWeight: 900, fontSize: 92, color: "#C4161C", letterSpacing: 2, textShadow: "0 4px 0 #fff" }}>OWNER 1121</div>
-        <div style={{ fontFamily: LATIN, fontWeight: 800, fontSize: 54, color: "#14532D" }}>EXTRA LONG GRAIN BASMATI RICE</div>
+      <BiryaniPot x={300} y={720} w={460} f={c.f} lid={1} />
+      <div style={{ position: "absolute", left: 560, top: 190, width: 440, height: 440 * BAG_RATIO, transform: `scale(${inBag}) rotate(${(1 - inBag) * -12 + 4}deg)`, overflow: "hidden" }}>
+        <Bag c={c} x={220} y={(440 * BAG_RATIO) / 2} w={440} />
+        <div style={{ position: "absolute", left: shine, top: -200, width: 120, height: 1300, background: "linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)", transform: "rotate(20deg)", mixBlendMode: "screen" }} />
       </div>
-      <div style={{ position: "absolute", left: 60, top: 1400, width: W - 120, padding: "26px 20px", borderRadius: 30, background: PINK, color: "#fff", fontSize: 54, textAlign: "center", transform: `scale(${t2})`, boxShadow: "0 12px 30px rgba(0,0,0,.25)" }}>
+      <div style={{ position: "absolute", top: 1100, width: W, textAlign: "center", transform: `scale(${t1})` }}>
+        <div style={{ fontFamily: LATIN, fontWeight: 900, fontSize: 96, color: "#C4161C", letterSpacing: 2, textShadow: "0 4px 0 #fff" }}>OWNER 1121</div>
+        <div style={{ fontFamily: LATIN, fontWeight: 800, fontSize: 60, color: "#14532D" }}>EXTRA LONG BASMATI RICE</div>
+      </div>
+      <div style={{ position: "absolute", left: 60, top: 1360, width: W - 120, padding: "26px 20px", borderRadius: 30, background: PINK, color: "#fff", fontSize: 54, textAlign: "center", transform: `scale(${t2})`, boxShadow: "0 12px 30px rgba(0,0,0,.25)" }}>
         এখন পাওয়া যাচ্ছে আপনার নিকটস্থ সুপারমার্কেটে
       </div>
-      <div style={{ position: "absolute", top: 1660, width: W, textAlign: "center", color: "#fff", fontFamily: LATIN, fontWeight: 700, fontSize: 34, opacity: t2, textShadow: "0 2px 6px rgba(0,0,0,.4)" }}>
+      <div style={{ position: "absolute", top: 1640, width: W, textAlign: "center", color: "#fff", fontFamily: LATIN, fontWeight: 700, fontSize: 34, opacity: t2, textShadow: "0 2px 6px rgba(0,0,0,.4)" }}>
         Imported & distributed by Super Fresh Distribution Inc.
         <div style={{ fontSize: 40, marginTop: 10 }}>{phone} • {website}</div>
       </div>
@@ -500,10 +648,10 @@ const Captions: React.FC<{ c: Ctx }> = ({ c }) => {
   const color = line.who === "narrator" ? "#333" : CAST_COLORS[line.who] ?? PINK;
   return (
     <div style={{ position: "absolute", left: 40, right: 40, bottom: 110, display: "flex", flexDirection: "column", alignItems: "center", transform: `translateY(${(1 - k) * 30}px)`, opacity: k }}>
-      <div style={{ alignSelf: "flex-start", marginLeft: 30, marginBottom: -12, zIndex: 2, padding: "6px 26px", borderRadius: 20, background: color, color: color === "#F2C21B" ? "#222" : "#fff", fontSize: 36, border: "4px solid #fff" }}>
+      {line.who !== "narrator" && <div style={{ alignSelf: "flex-start", marginLeft: 30, marginBottom: -12, zIndex: 2, padding: "6px 26px", borderRadius: 20, background: color, color: color === "#F2C21B" ? "#222" : "#fff", fontSize: 36, border: "4px solid #fff" }}>
         {line.name}
-      </div>
-      <div style={{ width: "100%", padding: "34px 36px 28px", borderRadius: 34, background: "rgba(255,255,255,.95)", color: "#1F1F1F", fontSize: 54, lineHeight: 1.35, textAlign: "center", boxShadow: "0 10px 30px rgba(0,0,0,.25)" }}>
+      </div>}
+      <div style={{ width: "100%", padding: "34px 36px 28px", borderRadius: 34, background: line.who === "narrator" ? "rgba(30,30,30,.82)" : "rgba(255,255,255,.95)", color: line.who === "narrator" ? "#fff" : "#1F1F1F", fontSize: line.text.length > 70 ? 46 : 54, lineHeight: 1.35, textAlign: "center", boxShadow: "0 10px 30px rgba(0,0,0,.25)" }}>
         {line.text}
       </div>
     </div>
@@ -513,8 +661,8 @@ const Captions: React.FC<{ c: Ctx }> = ({ c }) => {
 // ------------------------------------------------------------------ composition
 
 const SCENES: Record<string, React.FC<{ c: Ctx; phone: string; website: string }>> = {
-  craving: SceneCraving, call: SceneCall, walk: SceneWalk, shelf: SceneShelf, checkout: SceneCheckout,
-  cook: SceneCook, aroma: SceneAroma, invite: SceneInvite, arrive: SceneArrive, dinner: SceneDinner, endcard: SceneEnd,
+  craving: SceneCraving, call: SceneCall, walk: SceneWalk, shelf: SceneShelf, payhome: ScenePayHome,
+  prep: ScenePrep, aroma: SceneAroma, invite: SceneInvite, gather: SceneGather, closing: SceneClosing, endcard: SceneEnd,
 };
 
 const SceneHost: React.FC<{ tl: Timeline; scene: TLScene; phone: string; website: string }> = ({ tl, scene, phone, website }) => {
@@ -556,9 +704,19 @@ export const StoryAd: React.FC<StoryAdProps> = ({ timeline: tl, phone, website }
         </Sequence>
       ))}
       <CaptionLayer tl={tl} />
-      {/* small brand bug */}
-      <div style={{ position: "absolute", right: 30, top: 30, padding: "8px 20px", borderRadius: 16, background: "rgba(255,255,255,.85)", color: "#C4161C", fontFamily: LATIN, fontWeight: 900, fontSize: 30 }}>OWNER 1121</div>
+      {/* small brand bug, hidden on the end card */}
+      <BrandBug tl={tl} />
     </AbsoluteFill>
+  );
+};
+
+const BrandBug: React.FC<{ tl: Timeline }> = ({ tl }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const end = tl.scenes.find((s) => s.id === "endcard");
+  if (end && f / fps >= end.start) return null;
+  return (
+      <div style={{ position: "absolute", right: 30, top: 30, padding: "8px 20px", borderRadius: 16, background: "rgba(255,255,255,.85)", color: "#C4161C", fontFamily: LATIN, fontWeight: 900, fontSize: 30 }}>OWNER 1121</div>
   );
 };
 

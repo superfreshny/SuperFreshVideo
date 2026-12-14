@@ -137,7 +137,7 @@ def main() -> None:
         tt = start + scene.get("lead", 0.5)
         gap = scene.get("gap", gap_default)
         line_times = []
-        extra = {c["line"]: c.get("extra_gap", 0) for c in scene.get("sfx", []) if "line" in c and c.get("offset") == "end"}
+        extra = {c["line"]: c.get("extra_gap", 0) for c in scene.get("sfx", []) if "line" in c and "extra_gap" in c}
         for i, (line, clip) in enumerate(zip(scene["lines"], row)):
             dur = len(clip) / RATE
             line_times.append((tt, tt + dur))
@@ -149,13 +149,19 @@ def main() -> None:
             tt += dur + gap + extra.get(i, 0)
         end = max(tt - gap + scene.get("tail", 0.5), start + scene.get("min", 0))
         for cue in scene.get("sfx", []):
+            # A cue is placed at "at" seconds into the scene, "from_end" seconds before
+            # its end, or relative to a line: "line" with "from" ("start"/"end") + "offset".
             if "line" in cue:
                 a, b = line_times[cue["line"]]
-                at = b + 0.1 if cue.get("offset") == "end" else a + cue.get("offset", 0)
+                legacy_end = cue.get("offset") == "end"
+                base = b if (cue.get("from") == "end" or legacy_end) else a
+                at = base + (0.1 if legacy_end else cue.get("offset", 0))
+            elif "from_end" in cue:
+                at = end - cue["from_end"]
             else:
                 at = start + cue.get("at", 0)
-            length = (end - at) if cue.get("loop") else None
-            tl_sfx.append({"name": cue["name"], "at": round(at, 3), "until": round(end, 3) if length else None,
+            until = end + cue.get("until_end", 0) if cue.get("loop") else None
+            tl_sfx.append({"name": cue["name"], "at": round(at, 3), "until": round(until, 3) if until else None,
                            "gain": cue.get("gain", 1.0)})
         tl_scenes.append({"id": scene["id"], "place": scene["place"], "start": round(start, 3), "end": round(end, 3)})
         cursor = end

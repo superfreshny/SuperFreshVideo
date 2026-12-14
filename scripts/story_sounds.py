@@ -210,11 +210,30 @@ def fx_clinks(seconds: float = 10.0) -> np.ndarray:
     return norm(out, 0.22)
 
 
+def fx_chop() -> np.ndarray:
+    """Three knife chops on a wooden board."""
+    out = np.zeros(int(1.3 * RATE))
+    for k in range(3):
+        n = int(0.12 * RATE)
+        hit = band(noise(0.12), 150, 1200) * env(n, 0.001, 0.02) + 0.6 * _drum(220, 0.12, 0.3, 0.03)
+        mix_at(out, hit, k * 0.38)
+    return norm(out, 0.55)
+
+
+def fx_thunk() -> np.ndarray:
+    """A heavy rice bag dropping into a shopping cart, with a wire rattle."""
+    n = int(0.5 * RATE)
+    body = band(noise(0.5), 60, 500) * env(n, 0.002, 0.05) + 0.8 * _drum(90, 0.5, 0.5, 0.08)
+    rattle = band(noise(0.5), 2500, 7000) * env(n, 0.01, 0.08) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 30 * t(0.5))))
+    return norm(body + 0.3 * rattle, 0.6)
+
+
 EFFECTS = {
     "pop": fx_pop, "tap": fx_tap, "ring": fx_ring, "footsteps": fx_footsteps, "birds": fx_birds,
     "horn": fx_horn, "doorchime": fx_doorchime, "doorbell": fx_doorbell, "dooropen": fx_dooropen,
     "beep": fx_beep, "kaching": fx_kaching, "pour": fx_pour, "sizzle": fx_sizzle, "lid": fx_lid,
     "sparkle": fx_sparkle, "whoosh": fx_whoosh, "clinks": fx_clinks,
+    "chop": fx_chop, "thunk": fx_thunk,
 }
 LOOPING = {"footsteps", "sizzle", "clinks"}
 
