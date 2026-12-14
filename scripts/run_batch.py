@@ -37,9 +37,10 @@ OUTPUT = ROOT / "output"
 
 
 def mpt_command() -> list[str]:
+    cli = str(ROOT / "scripts" / "mpt_cli.py")  # cli.py, with the proxy CA fix for Edge TTS
     if shutil.which("uv"):
-        return ["uv", "run", "python", "cli.py"]
-    return [sys.executable, "cli.py"]
+        return ["uv", "run", "python", cli]
+    return [sys.executable, cli]
 
 
 def main(argv: list[str] | None = None) -> int:

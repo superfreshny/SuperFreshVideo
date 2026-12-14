@@ -35,6 +35,9 @@ cd SuperFreshVideo/vendor/MoneyPrinterTurbo && uv sync && cd ../..
 cd remotion && npm install && cd ..
 ```
 
+Behind a proxy that inspects TLS, set `SSL_CERT_FILE` to the proxy's CA bundle so the
+Edge TTS voice can connect (`scripts/mpt_cli.py` passes it to edge-tts).
+
 Remotion downloads its own headless Chrome on first render. To use a Chrome or
 Chromium already installed, set `REMOTION_BROWSER` to its path.
 
@@ -58,7 +61,11 @@ companies need a [company license](https://www.remotion.dev/license).
    the `image_urls` column of `products/products.csv` from superfreshusa.com into
    `products/images/`. You can also drop in your own photos and list them in the
    `images` column (separated by `;`).
-2. Optionally add `brand/logo.png` (transparent PNG).
+   It also trims the thin dark lines that phone screenshots leave along a photo's
+   edge (needs Pillow: `pip install pillow`).
+2. Optionally add `brand/logo.png` (transparent PNG), and your own background music
+   as MP3s in `brand/music/` (otherwise MoneyPrinterTurbo's sample tracks are used, at
+   `bgm_volume` in `brand/brand.toml`; set it to 0 for no music).
 3. Run:
 
 ```shell

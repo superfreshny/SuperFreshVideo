@@ -13,12 +13,15 @@ import os
 import re
 import shutil
 import subprocess
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REMOTION = ROOT / "remotion"
 PUBLIC = REMOTION / "public"
 MPT_FONTS = ROOT / "vendor" / "MoneyPrinterTurbo" / "resource" / "fonts"
+# Background music: your own tracks in brand/music win over MoneyPrinterTurbo's samples.
+MUSIC_DIRS = [ROOT / "brand" / "music", ROOT / "vendor" / "MoneyPrinterTurbo" / "resource" / "songs"]
 
 _TIME = re.compile(r"(\d+):(\d+):(\d+)[,.](\d+)")
 
@@ -48,6 +51,31 @@ def audio_seconds(path: Path) -> float:
         check=True, capture_output=True, text=True,
     ).stdout.strip()
     return float(out)
+
+
+def pick_music(sku: str) -> Path | None:
+    """The same track for a product every time, spread across the available tracks."""
+    for folder in MUSIC_DIRS:
+        tracks = sorted(folder.glob("*.mp3")) if folder.is_dir() else []
+        if tracks:
+            return tracks[zlib.crc32(sku.encode()) % len(tracks)]
+    return None
+
+
+def add_music(video: Path, music: Path, volume: float) -> None:
+    """Mix background music under the voiceover, fading out at the end."""
+    seconds = audio_seconds(video)
+    tmp = video.with_suffix(".music.mp4")
+    subprocess.run(
+        ["ffmpeg", "-loglevel", "error", "-y", "-i", str(video), "-stream_loop", "-1",
+         "-i", str(music), "-filter_complex",
+         f"[1:a]volume={volume},afade=t=out:st={max(0.0, seconds - 1.5):.2f}:d=1.5[m];"
+         "[0:a][m]amix=inputs=2:duration=first:normalize=0[a]",
+         "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+         "-t", f"{seconds:.3f}", str(tmp)],
+        check=True,
+    )
+    tmp.replace(video)
 
 
 def prepare_public(brand: dict) -> str | None:
@@ -112,3 +140,8 @@ def render(product: dict, task_dir: Path, out_file: Path, brand: dict) -> None:
     if os.environ.get("REMOTION_BROWSER"):
         cmd.append(f"--browser-executable={os.environ['REMOTION_BROWSER']}")
     subprocess.run(cmd, cwd=REMOTION, check=True)
+
+    volume = float(brand.get("video", {}).get("bgm_volume", 0))
+    music = pick_music(sku) if volume > 0 else None
+    if music:
+        add_music(out_file, music, volume)
