@@ -32,6 +32,14 @@ bn = "NotoSansBengali-Bold.ttf"   # Noto Sans Bengali (SIL Open Font License)
 en = "Wholesale available. Call or WhatsApp {phone}."
 bn = "পাইকারি দামে পাওয়া যায়। অর্ডার করতে কল বা হোয়াটসঅ্যাপ করুন {phone_spoken_bn}।"
 
+[end_card]
+# Text on the animated end card of Remotion videos.
+en_title = "Wholesale available"
+en_action = "Call or WhatsApp to order"
+bn_title = "পাইকারি দামে পাওয়া যায়"
+bn_action = "অর্ডার করতে কল বা হোয়াটসঅ্যাপ করুন"
+seconds = 3
+
 [script_template]
 # Used when a product row has no script of its own. {cta} is filled from [cta].
 # Bangla text is written in Bangla script so the Bangla voice reads it naturally;

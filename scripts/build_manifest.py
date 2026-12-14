@@ -91,6 +91,16 @@ def product_task(row: dict, brand: dict, products_dir: Path, manifest_dir: Path,
     cta = brand["cta"][lang].format(**fields)
     fields["cta"] = cta
 
+    # Kept outside the manifest (MoneyPrinterTurbo rejects unknown fields) for the
+    # Remotion renderer, which shows the name, pack and photos on screen.
+    display = {
+        "sku": row.get("sku") or row["name"],
+        "lang": lang,
+        "name": fields["name_bn"] if lang == "bn" else row["name"],
+        "pack": fields["pack_bn"] if lang == "bn" else fields["pack"],
+        "images": [str((products_dir / rel).resolve()) for rel in images],
+    }
+
     task = {
         "video_subject": f'{b["name"]} {row["name"]}',
         "video_language": lang,
@@ -129,7 +139,7 @@ def product_task(row: dict, brand: dict, products_dir: Path, manifest_dir: Path,
         )
     if row.get("keywords"):
         task["video_terms"] = [k.strip() for k in row["keywords"].split(";") if k.strip()]
-    return task
+    return task, display
 
 
 BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
@@ -169,13 +179,14 @@ def main(argv: list[str] | None = None) -> int:
 
     out = args.out.resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
-    tasks, skus, skipped = [], [], []
+    tasks, displays, skipped = [], [], []
     for row in rows:
         sku = row.get("sku") or row.get("name", "?")
         try:
-            tasks.append(product_task(row, brand, args.products.resolve().parent,
-                                      out.parent, args.ai_script))
-            skus.append(sku)
+            task, display = product_task(row, brand, args.products.resolve().parent,
+                                         out.parent, args.ai_script)
+            tasks.append(task)
+            displays.append(display)
         except (ValueError, FileNotFoundError, KeyError) as e:
             if args.strict:
                 print(f"error: {sku}: {e}", file=sys.stderr)
@@ -188,8 +199,9 @@ def main(argv: list[str] | None = None) -> int:
               file=sys.stderr)
         return 2
     out.write_text(json.dumps(tasks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    # run_batch.py names each finished video after its SKU, in manifest order.
-    out.with_suffix(".skus.json").write_text(json.dumps(skus) + "\n", encoding="utf-8")
+    # run_batch.py matches results to products by manifest order.
+    out.with_suffix(".products.json").write_text(
+        json.dumps(displays, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {len(tasks)} task(s) to {out}" +
           (f" ({len(skipped)} skipped)" if skipped else ""))
     return 0 if tasks else 1

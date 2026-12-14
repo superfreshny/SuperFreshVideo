@@ -19,16 +19,38 @@ only the Super Fresh layer on top of it.
 | `scripts/build_manifest.py` | Turns the CSV into a MoneyPrinterTurbo batch manifest |
 | `scripts/brand_overlay.py` | Adds the pink banner, brand name, phone and logo with FFmpeg |
 | `scripts/run_batch.py` | Runs everything and writes `output/<sku>.mp4` |
-| `vendor/MoneyPrinterTurbo` | The video engine (submodule) |
+| `scripts/remotion_render.py` | Renders one product with Remotion |
+| `remotion/` | Remotion project: the animated branded video template (`src/ProductShort.tsx`) |
+| `vendor/MoneyPrinterTurbo` | Voiceover, subtitles, and the fallback video engine (submodule) |
 
 ## Setup
 
 Requires Python 3.11+, [uv](https://docs.astral.sh/uv/) and FFmpeg.
 
+Requires Node.js 18+ as well, for Remotion.
+
 ```shell
 git clone --recurse-submodules https://github.com/superfreshny/SuperFreshVideo
 cd SuperFreshVideo/vendor/MoneyPrinterTurbo && uv sync && cd ../..
+cd remotion && npm install && cd ..
 ```
+
+Remotion downloads its own headless Chrome on first render. To use a Chrome or
+Chromium already installed, set `REMOTION_BROWSER` to its path.
+
+## How a video is made
+
+1. MoneyPrinterTurbo writes the voiceover with the Bangla voice and times the subtitles.
+2. Remotion draws the video: pink banner with the brand and phone, the product photo on a
+   white card with a slow zoom, the animated product name and pack size, pop-in
+   captions, and a pink end card with the call to action and phone number.
+
+Preview and tweak the design live with `cd remotion && npm run studio`.
+`--engine moneyprinter` skips Remotion and lets MoneyPrinterTurbo edit the video,
+with an FFmpeg brand banner on top.
+
+Remotion is free for individuals and for companies with up to 3 employees; larger
+companies need a [company license](https://www.remotion.dev/license).
 
 ## Make videos
 
