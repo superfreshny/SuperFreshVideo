@@ -1,0 +1,443 @@
+{
+ "title": "Owner 1121 Basmati: Rina's Biryani",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "characters": {
+  "rina": {
+   "name": "রিনা",
+   "role": "Main character, home cook",
+   "voice": "bn-BD-NabanitaNeural",
+   "pitch": "+0Hz",
+   "rate": "+0%"
+  },
+  "mitu": {
+   "name": "মিতু",
+   "role": "Friend",
+   "voice": "bn-IN-TanishaaNeural",
+   "pitch": "+0Hz",
+   "rate": "+6%"
+  },
+  "sathi": {
+   "name": "সাথী",
+   "role": "Friend, young and bubbly",
+   "voice": "bn-BD-NabanitaNeural",
+   "pitch": "+28Hz",
+   "rate": "+12%"
+  },
+  "nadia": {
+   "name": "নাদিয়া",
+   "role": "Friend, calm",
+   "voice": "bn-IN-TanishaaNeural",
+   "pitch": "-18Hz",
+   "rate": "-6%"
+  },
+  "lipi": {
+   "name": "লিপি আপা",
+   "role": "Elder friend",
+   "voice": "bn-BD-NabanitaNeural",
+   "pitch": "-28Hz",
+   "rate": "-12%"
+  },
+  "rafi": {
+   "name": "রাফি",
+   "role": "Friend",
+   "voice": "bn-BD-PradeepNeural",
+   "pitch": "+0Hz",
+   "rate": "+4%"
+  },
+  "sumon": {
+   "name": "সুমন",
+   "role": "Friend",
+   "voice": "bn-IN-BashkarNeural",
+   "pitch": "+0Hz",
+   "rate": "+0%"
+  },
+  "arif": {
+   "name": "আরিফ",
+   "role": "Friend, young and loud",
+   "voice": "bn-BD-PradeepNeural",
+   "pitch": "+22Hz",
+   "rate": "+12%"
+  },
+  "jashim": {
+   "name": "জসিম",
+   "role": "Supermarket helper",
+   "voice": "bn-IN-BashkarNeural",
+   "pitch": "+20Hz",
+   "rate": "+8%"
+  },
+  "karim": {
+   "name": "করিম ভাই",
+   "role": "Cashier, older",
+   "voice": "bn-IN-BashkarNeural",
+   "pitch": "-22Hz",
+   "rate": "-10%"
+  },
+  "narrator": {
+   "name": "ভয়েস ওভার",
+   "role": "Announcer (voice only)",
+   "voice": "bn-BD-PradeepNeural",
+   "pitch": "-30Hz",
+   "rate": "-8%"
+  }
+ },
+ "scenes": [
+  {
+   "id": "craving",
+   "place": "sofa, scrolling phone",
+   "lead": 2.2,
+   "tail": 0.7,
+   "sfx": [
+    {
+     "name": "tap",
+     "at": 0.4
+    },
+    {
+     "name": "tap",
+     "at": 0.9
+    },
+    {
+     "name": "pop",
+     "at": 1.4
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "কিছু কিছু দিন থাকে, যেদিন হঠাৎ করেই বিরিয়ানি খেতে ইচ্ছে করে। আজও ঠিক তেমনই একটা দিন।"
+    }
+   ]
+  },
+  {
+   "id": "call",
+   "place": "calling friends",
+   "lead": 2.0,
+   "tail": 0.8,
+   "gap": 0.35,
+   "sfx": [
+    {
+     "name": "ring",
+     "at": 0.0
+    },
+    {
+     "name": "pop",
+     "line": 3,
+     "offset": 0.6
+    },
+    {
+     "name": "sparkle",
+     "line": 3,
+     "offset": 1.2
+    }
+   ],
+   "lines": [
+    {
+     "who": "rina",
+     "text": "শোন, আজকে ভাবছি বিরিয়ানি রান্না করব। ভালো বাসমতি চাল কোনটা বল তো?"
+    },
+    {
+     "who": "mitu",
+     "text": "OWNER বাসমতি চালটা নিয়ে দেখিস, আমি তো ওটাই ব্যবহার করি।",
+     "say": "ওনার বাসমতি চালটা নিয়ে দেখিস, আমি তো ওটাই ব্যবহার করি।"
+    },
+    {
+     "who": "rafi",
+     "text": "হ্যাঁ, OWNER 1121। চালগুলো বেশ লম্বা, বিরিয়ানিও ভালো হয়।",
+     "say": "হ্যাঁ, ওনার ইলেভেন টোয়েন্টি ওয়ান। চালগুলো বেশ লম্বা, বিরিয়ানিও ভালো হয়।"
+    },
+    {
+     "who": "narrator",
+     "text": "মজার ব্যাপার হলো, যাকেই জিজ্ঞেস করলেন, সবার মুখে একই নাম।"
+    }
+   ]
+  },
+  {
+   "id": "walk",
+   "place": "walking to the supermarket",
+   "lead": 0.8,
+   "tail": 2.6,
+   "min": 7.0,
+   "sfx": [
+    {
+     "name": "footsteps",
+     "at": 0,
+     "loop": true,
+     "until_end": -1.3
+    },
+    {
+     "name": "birds",
+     "at": 0.3
+    },
+    {
+     "name": "horn",
+     "at": 2.8
+    },
+    {
+     "name": "doorchime",
+     "from_end": 1.2
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "তাহলে আর কী! বন্ধুদের কথামতো বেরিয়ে পড়লেন চাল কিনতে।"
+    }
+   ]
+  },
+  {
+   "id": "shelf",
+   "place": "supermarket shelves",
+   "lead": 2.6,
+   "tail": 2.6,
+   "sfx": [
+    {
+     "name": "pop",
+     "line": 0,
+     "from": "end",
+     "offset": 0.25
+    },
+    {
+     "name": "thunk",
+     "line": 0,
+     "from": "end",
+     "offset": 1.45
+    }
+   ],
+   "lines": [
+    {
+     "who": "rina",
+     "text": "ওহ্, এইটাই তো বলছিল ওরা!"
+    }
+   ]
+  },
+  {
+   "id": "payhome",
+   "place": "checkout, then walking home",
+   "lead": 2.4,
+   "tail": 1.6,
+   "sfx": [
+    {
+     "name": "beep",
+     "at": 0.25
+    },
+    {
+     "name": "kaching",
+     "at": 1.1
+    },
+    {
+     "name": "footsteps",
+     "at": 2.4,
+     "loop": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "চাল কেনা হয়ে গেল। এবার দেখা যাক, বন্ধুদের এত পছন্দের কারণটা কী!"
+    }
+   ]
+  },
+  {
+   "id": "prep",
+   "place": "kitchen prep",
+   "lead": 1.6,
+   "tail": 1.6,
+   "gap": 0.5,
+   "sfx": [
+    {
+     "name": "pour",
+     "at": 0.3
+    },
+    {
+     "name": "pour",
+     "line": 1,
+     "offset": 0.0,
+     "gain": 0.8
+    },
+    {
+     "name": "chop",
+     "line": 1,
+     "offset": 1.2
+    },
+    {
+     "name": "sizzle",
+     "line": 1,
+     "offset": 3.0,
+     "loop": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "rina",
+     "text": "বাহ! চালগুলো তো বেশ লম্বা!"
+    },
+    {
+     "who": "narrator",
+     "text": "নিজের মতো করে মসলা আর সব উপকরণ দিয়ে শুরু হলো বিরিয়ানি রান্না।"
+    }
+   ]
+  },
+  {
+   "id": "aroma",
+   "place": "lid opens, steam",
+   "lead": 1.8,
+   "tail": 1.0,
+   "gap": 0.5,
+   "sfx": [
+    {
+     "name": "sizzle",
+     "at": 0,
+     "loop": true,
+     "gain": 0.35
+    },
+    {
+     "name": "lid",
+     "at": 0.3
+    },
+    {
+     "name": "whoosh",
+     "at": 0.45,
+     "gain": 0.6
+    },
+    {
+     "name": "sparkle",
+     "at": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "who": "rina",
+     "text": "আহা! কী সুন্দর ঘ্রাণ আসছে!"
+    },
+    {
+     "who": "narrator",
+     "text": "রান্না শেষ হওয়ার আগেই ঘরজুড়ে ছড়িয়ে পড়ল বিরিয়ানির সুবাস। এবার বুঝতে পারলেন, বন্ধুরা কেন এই চালের কথা বলেছিল।"
+    }
+   ]
+  },
+  {
+   "id": "invite",
+   "place": "calling friends over",
+   "lead": 0.8,
+   "tail": 0.6,
+   "sfx": [
+    {
+     "name": "tap",
+     "at": 0.15
+    },
+    {
+     "name": "pop",
+     "line": 1,
+     "offset": -0.1
+    }
+   ],
+   "lines": [
+    {
+     "who": "rina",
+     "text": "এই, তোমরা আজকে কেউ বাইরে খেয়ো না। আমার বাসায় চলে আসো। বিরিয়ানি রান্না করেছি!"
+    },
+    {
+     "who": "arif",
+     "text": "সত্যি? আচ্ছা, আসছি!"
+    }
+   ]
+  },
+  {
+   "id": "gather",
+   "place": "friends arrive, dining table",
+   "lead": 3.4,
+   "tail": 2.6,
+   "sfx": [
+    {
+     "name": "doorbell",
+     "at": 0.1
+    },
+    {
+     "name": "dooropen",
+     "at": 1.3
+    },
+    {
+     "name": "clinks",
+     "at": 3.0,
+     "loop": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "sumon",
+     "text": "বাহ! বিরিয়ানি তো দারুণ হয়েছে!"
+    },
+    {
+     "who": "nadia",
+     "text": "চালগুলো দেখ, কী সুন্দর ঝরঝরে হয়েছে!"
+    },
+    {
+     "who": "lipi",
+     "text": "তুই ওই OWNER চালটাই নিয়েছিলি?",
+     "say": "তুই ওই ওনার চালটাই নিয়েছিলি?"
+    },
+    {
+     "who": "rina",
+     "text": "হ্যাঁ রে! তোদের কথা শুনেই তো নিলাম। এখন থেকে এই চালটাই নেব।"
+    }
+   ]
+  },
+  {
+   "id": "closing",
+   "place": "smiling friends, biryani close-up",
+   "lead": 0.6,
+   "tail": 1.0,
+   "sfx": [
+    {
+     "name": "clinks",
+     "at": 0,
+     "loop": true,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "শুরুটা হয়েছিল শুধু বিরিয়ানি খাওয়ার ইচ্ছে থেকে। আর শেষটা হলো প্রিয় মানুষগুলোর সঙ্গে দারুণ একটা সময় কাটিয়ে।"
+    }
+   ]
+  },
+  {
+   "id": "endcard",
+   "place": "final brand ad",
+   "lead": 0.9,
+   "tail": 2.4,
+   "gap": 0.45,
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0.0
+    },
+    {
+     "name": "sparkle",
+     "line": 1,
+     "offset": 0.0
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "বিরিয়ানির সুবাসে, প্রিয়জনের ভালোবাসায়।"
+    },
+    {
+     "who": "narrator",
+     "text": "OWNER 1121 EXTRA LONG BASMATI RICE।",
+     "say": "ওনার ইলেভেন টোয়েন্টি ওয়ান এক্সট্রা লং বাসমতি রাইস।"
+    },
+    {
+     "who": "narrator",
+     "text": "এখন পাওয়া যাচ্ছে আপনার নিকটস্থ সুপারমার্কেটে।"
+    }
+   ]
+  }
+ ],
+ "line_gap": 0.35
+}
