@@ -51,6 +51,12 @@ def main(argv: list[str] | None = None) -> int:
               "`git submodule update --init` first", file=sys.stderr)
         return 2
 
+    # MoneyPrinterTurbo only loads subtitle fonts from its own resource/fonts.
+    for font in (ROOT / "brand" / "fonts").glob("*.[ot]t[fc]"):
+        target = MPT / "resource" / "fonts" / font.name
+        if not target.exists():
+            shutil.copyfile(font, target)
+
     build_args = ["--out", str(MANIFEST)]
     if args.only:
         build_args += ["--only", args.only]

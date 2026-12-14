@@ -49,8 +49,8 @@ def product_task(row: dict, brand: dict, products_dir: Path, manifest_dir: Path,
                  ai_script: bool) -> dict:
     b = brand["brand"]
     video = brand["video"]
-    lang = row.get("language") or "en"
-    if lang not in brand["voices"]:
+    lang = row.get("language") or brand["voices"].get("default_language", "en")
+    if lang == "default_language" or lang not in brand["voices"]:
         raise ValueError(f"language '{lang}' has no voice in brand.toml [voices]")
     font = brand["fonts"].get(lang, "")
     if not font:
@@ -76,10 +76,18 @@ def product_task(row: dict, brand: dict, products_dir: Path, manifest_dir: Path,
     fields = {
         "brand": b["name"],
         "name": row["name"],
+        "name_bn": row.get("name_bn") or row["name"],
         "category": row.get("category") or "grocery",
         "tagline": row.get("tagline", ""),
+        "tagline_bn": row.get("tagline_bn", ""),
+        "pack": row.get("pack", ""),
+        "pack_bn": row.get("pack_bn", ""),
         "phone": b["phone"],
+        "phone_spoken_bn": spoken_phone_bn(b["phone"]),
     }
+    if lang == "bn" and not row.get("name_bn"):
+        print(f"warning: {row.get('sku')}: no name_bn, the Bangla voice will read "
+              "the English name", file=sys.stderr)
     cta = brand["cta"][lang].format(**fields)
     fields["cta"] = cta
 
@@ -114,9 +122,24 @@ def product_task(row: dict, brand: dict, products_dir: Path, manifest_dir: Path,
         task["video_script"] = " ".join(
             brand["script_template"][lang].format(**fields).split()
         )
+    if lang == "bn" and ai_script and not script:
+        task["video_script_prompt"] += (
+            " Write it in natural Bangladeshi Bangla, in Bangla script only. "
+            f"Write the product name as: {fields['name_bn']}."
+        )
     if row.get("keywords"):
         task["video_terms"] = [k.strip() for k in row["keywords"].split(";") if k.strip()]
     return task
+
+
+BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+
+
+def spoken_phone_bn(phone: str) -> str:
+    """'(929) 438-1198' -> '৯ ২ ৯, ৪ ৩ ৮, ১ ১ ৯ ৮' so each digit is read clearly."""
+    groups = ["".join(ch for ch in part if ch.isdigit())
+              for part in phone.replace("(", " ").replace(")", " ").replace("-", " ").split()]
+    return ", ".join(" ".join(g.translate(BN_DIGITS)) for g in groups if g)
 
 
 def _relpath(path: Path, start: Path) -> str:

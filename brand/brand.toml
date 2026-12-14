@@ -17,21 +17,26 @@ font_size = 64
 subtitle_position = "bottom"
 
 [voices]
+# A product row's `language` column picks the voice. Bangla is the default.
+default_language = "bn"
 en = "en-US-AriaNeural-Female"
 bn = "bn-BD-NabanitaNeural-Female"   # Bangladeshi Bangla; male: bn-BD-PradeepNeural-Male
 
 [fonts]
-# Font files from vendor/MoneyPrinterTurbo/resource/fonts.
+# Subtitle fonts. Names are looked up in MoneyPrinterTurbo's resource/fonts;
+# scripts/run_batch.py copies everything in brand/fonts/ there before rendering.
 en = "BeVietnamPro-Bold.ttf"
-# Bangla subtitles need a font with Bengali glyphs (e.g. Noto Sans Bengali Bold).
-# Put the .ttf in vendor/MoneyPrinterTurbo/resource/fonts and name it here.
-bn = ""
+bn = "NotoSansBengali-Bold.ttf"   # Noto Sans Bengali (SIL Open Font License)
 
 [cta]
 en = "Wholesale available. Call or WhatsApp {phone}."
-bn = "পাইকারি দামে পাওয়া যায়। কল বা হোয়াটসঅ্যাপ করুন {phone}।"
+bn = "পাইকারি দামে পাওয়া যায়। অর্ডার করতে কল বা হোয়াটসঅ্যাপ করুন {phone_spoken_bn}।"
 
 [script_template]
 # Used when a product row has no script of its own. {cta} is filled from [cta].
-en = "{brand} {name}. {tagline} Find it in the {category} aisle at stores across Queens and the Bronx. {cta}"
-bn = "{brand} {name}। {tagline} {cta}"
+# Bangla text is written in Bangla script so the Bangla voice reads it naturally;
+# the phone number is spoken digit by digit in Bangla ({phone_spoken_bn}).
+# Product rows give the name, tagline and pack wording in both languages
+# (name / name_bn, tagline / tagline_bn, pack / pack_bn).
+en = "{name}. {tagline} {pack} {cta}"
+bn = "{name_bn}। {tagline_bn} {pack_bn} {cta}"

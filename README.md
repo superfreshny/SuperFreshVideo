@@ -32,8 +32,10 @@ cd SuperFreshVideo/vendor/MoneyPrinterTurbo && uv sync && cd ../..
 
 ## Make videos
 
-1. Put product photos in `products/images/` and list them in `products/products.csv`
-   (`images` column, separated by `;`).
+1. Get the product photos. `python3 scripts/fetch_images.py` downloads every photo in
+   the `image_urls` column of `products/products.csv` from superfreshusa.com into
+   `products/images/`. You can also drop in your own photos and list them in the
+   `images` column (separated by `;`).
 2. Optionally add `brand/logo.png` (transparent PNG).
 3. Run:
 
@@ -48,9 +50,14 @@ Scripts come from the template in `brand/brand.toml` unless a row has its own
 `script`. To have an AI write them instead, set an LLM provider and key in
 `vendor/MoneyPrinterTurbo/config.toml` and pass `--ai-script`.
 
-The voiceover uses Edge TTS, which is free and needs no key. Set a row's
-`language` to `bn` for a Bangla voiceover; Bangla subtitles also need a Bengali
-font named under `[fonts] bn` in `brand/brand.toml`.
+## Bangla voiceover
+
+Videos are in Bangla by default (`default_language` in `brand/brand.toml`), read by
+the Bangladeshi Bangla voice `bn-BD-NabanitaNeural` (free Edge TTS, no key). To keep
+it accurate, each product row has its name, tagline and pack size written in Bangla
+script (`name_bn`, `tagline_bn`, `pack_bn`), and the phone number is spoken digit by
+digit in Bangla. Subtitles use Noto Sans Bengali from `brand/fonts/`.
+Set a row's `language` to `en` for an English video.
 
 ## Updating the engine
 
