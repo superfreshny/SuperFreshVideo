@@ -1,0 +1,16 @@
+super-fresh-motion
+
+This skill contains material adapted from video-shotcraft
+(https://github.com/Vincentwei1021/video-shotcraft), copyright Vincent Wei,
+licensed under the Apache License, Version 2.0 (see LICENSE-video-shotcraft.txt).
+
+Adapted from video-shotcraft's SKILL.md, references/aesthetic-rules.md,
+references/sequences/promo-energy-arc.md and the shot cards blur-slide,
+marker-underline-title, element-body-moves, crash-zoom-punch, card-stack and
+light-play-moves.
+
+Changes: translated from Chinese to English, shortened, and rewritten for
+1080x1920 vertical grocery-product shorts made with this repository's Remotion
+template; code snippets are new; screenshot capture, 3D page cameras, sound-effect
+downloading, the browser editor, CapCut export, social posting and promotional
+steps were left out. No video-shotcraft source code or media files are included.
