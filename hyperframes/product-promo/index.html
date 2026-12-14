@@ -1,0 +1,225 @@
+<!doctype html>
+<html
+  lang="bn"
+  data-resolution="portrait"
+  data-composition-variables='[
+    {"id":"brand_name","type":"string","label":"Brand name","default":"Super Fresh"},
+    {"id":"brand_color","type":"color","label":"Brand colour","default":"#E1306C"},
+    {"id":"name","type":"string","label":"Product name","default":"সুপার ফ্রেশ প্রিমিয়াম বাসমতি চাল"},
+    {"id":"tagline","type":"string","label":"Tagline","default":"প্রতিটি দানা লম্বা আর সুগন্ধে ভরা।"},
+    {"id":"pack","type":"string","label":"Pack size","default":"প্রতি কার্টনে ১০ পাউন্ডের ৪টি ব্যাগ।"},
+    {"id":"photo","type":"string","label":"Product photo","default":"assets/products/super-fresh-premium-basmati-10.jpeg"},
+    {"id":"voice","type":"string","label":"Voiceover","default":"assets/voice/super-fresh-premium-basmati-10.mp3"},
+    {"id":"cta_title","type":"string","label":"End card title","default":"পাইকারি দামে পাওয়া যায়"},
+    {"id":"cta_action","type":"string","label":"End card action","default":"অর্ডার করতে কল বা হোয়াটসঅ্যাপ করুন"},
+    {"id":"phone","type":"string","label":"Phone","default":"(929) 438-1198"},
+    {"id":"website","type":"string","label":"Website","default":"superfreshusa.com"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Noto Sans Bengali";
+        src: url("assets/fonts/NotoSansBengali-Bold.ttf") format("truetype");
+        font-weight: 700;
+      }
+      :root {
+        --brand_color: #e1306c;
+        --ink: #ffffff;
+        --deep: #8f1240;
+        --font: "Noto Sans Bengali", "Poppins", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--brand_color);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        font-family: var(--font);
+        font-weight: 700;
+        color: var(--ink);
+      }
+      #bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.28) 0, rgba(255, 255, 255, 0) 55%),
+          linear-gradient(180deg, var(--brand_color) 0%, var(--deep) 100%);
+      }
+      /* Brand bar: decoration above the platform-safe band. */
+      #brandbar {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 250px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: 36px;
+        font-family: "Poppins", sans-serif;
+        font-size: 64px;
+        letter-spacing: 0.02em;
+      }
+      #card {
+        position: absolute;
+        left: 124px;
+        top: 300px;
+        width: 760px;
+        height: 560px;
+        background: #fff;
+        border-radius: 48px;
+        box-shadow: 0 30px 80px rgba(60, 0, 25, 0.35);
+        overflow: hidden;
+      }
+      #photo {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      #name {
+        position: absolute;
+        left: 120px;
+        top: 920px;
+        width: 768px;
+        text-align: center;
+        font-size: 66px;
+        line-height: 1.35;
+      }
+      #tagline {
+        position: absolute;
+        left: 120px;
+        top: 1010px;
+        width: 768px;
+        text-align: center;
+        font-size: 52px;
+        line-height: 1.38;
+      }
+      #pack {
+        position: absolute;
+        left: 144px;
+        top: 900px;
+        width: 720px;
+        padding: 18px 28px;
+        text-align: center;
+        font-size: 38px;
+        line-height: 1.4;
+        color: var(--brand_color);
+        background: #fff;
+        border-radius: 999px;
+      }
+      #end {
+        position: absolute;
+        inset: 0;
+        background: var(--brand_color);
+      }
+      #end-title {
+        position: absolute;
+        left: 120px;
+        top: 420px;
+        width: 768px;
+        text-align: center;
+        font-size: 76px;
+        line-height: 1.35;
+      }
+      #end-phone {
+        position: absolute;
+        left: 120px;
+        top: 700px;
+        width: 768px;
+        text-align: center;
+        font-family: "Poppins", sans-serif;
+        font-size: 96px;
+        color: var(--brand_color);
+        background: #fff;
+        border-radius: 36px;
+        padding: 24px 0 18px;
+      }
+      #end-action {
+        position: absolute;
+        left: 120px;
+        top: 920px;
+        width: 768px;
+        text-align: center;
+        font-size: 50px;
+        line-height: 1.4;
+      }
+      #end-web {
+        position: absolute;
+        left: 120px;
+        top: 1130px;
+        width: 768px;
+        text-align: center;
+        font-family: "Poppins", sans-serif;
+        font-size: 44px;
+        opacity: 0.9;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="14"
+      data-width="1080"
+      data-height="1920"
+      data-layout-allow-overlap
+    >
+      <div id="bg"></div>
+
+      <!-- Beat 1 and 2: the product -->
+      <div id="brandbar" data-layout-allow-safe-zone class="clip" data-start="0" data-duration="9.6" data-track-index="1" data-var-text="brand_name">Super Fresh</div>
+      <div id="card" data-layout-allow-overflow class="clip" data-start="0" data-duration="9.6" data-track-index="1">
+        <img id="photo" src="assets/products/super-fresh-premium-basmati-10.jpeg" data-var-src="photo" alt="" />
+      </div>
+      <div id="name" class="clip" data-start="0" data-duration="4.4" data-track-index="2" data-var-text="name">সুপার ফ্রেশ প্রিমিয়াম বাসমতি চাল</div>
+      <div id="tagline" class="clip" data-start="4.4" data-duration="5.2" data-track-index="2" data-var-text="tagline">প্রতিটি দানা লম্বা আর সুগন্ধে ভরা।</div>
+      <div id="pack" class="clip" data-start="5.2" data-duration="4.4" data-track-index="3" data-var-text="pack">প্রতি কার্টনে ১০ পাউন্ডের ৪টি ব্যাগ।</div>
+
+      <!-- Beat 3: end card -->
+      <div id="end" class="clip" data-start="9.6" data-duration="4.4" data-track-index="1">
+        <div id="end-title" data-var-text="cta_title">পাইকারি দামে পাওয়া যায়</div>
+        <div id="end-phone" data-var-text="phone">(929) 438-1198</div>
+        <div id="end-action" data-var-text="cta_action">অর্ডার করতে কল বা হোয়াটসঅ্যাপ করুন</div>
+        <div id="end-web" data-var-text="website">superfreshusa.com</div>
+      </div>
+
+      <audio id="voice" class="clip" data-start="0.3" data-track-index="4" data-volume="1" src="assets/voice/super-fresh-premium-basmati-10.mp3" data-var-src="voice"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Beat 1: card drops in, name rises.
+      tl.fromTo("#brandbar", { opacity: 0.6, y: -12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0);
+      tl.fromTo("#card", { opacity: 1, scale: 0.9, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: "back.out(1.6)" }, 0.05);
+      tl.fromTo("#photo", { scale: 1 }, { scale: 1.08, duration: 9.6, ease: "none" }, 0);
+      tl.fromTo("#name", { opacity: 0.85, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0);
+      tl.to("#name", { opacity: 0, y: -30, duration: 0.3, ease: "power2.in" }, 4.05);
+      // Beat 2: tagline, then the pack pill.
+      tl.fromTo("#tagline", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 4.45);
+      tl.fromTo("#pack", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 5.25);
+      tl.to(["#card", "#tagline", "#pack", "#brandbar"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 9.25);
+      // Beat 3: end card.
+      tl.fromTo("#end-title", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 9.7);
+      tl.fromTo("#end-phone", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2.2)" }, 9.95);
+      tl.fromTo("#end-phone", { scale: 1 }, { scale: 1.05, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 10.8);
+      tl.fromTo("#end-action", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 10.3);
+      tl.fromTo("#end-web", { opacity: 0 }, { opacity: 0.9, duration: 0.4 }, 10.6);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

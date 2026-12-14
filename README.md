@@ -22,6 +22,10 @@ only the Super Fresh layer on top of it.
 | `scripts/remotion_render.py` | Renders one product with Remotion |
 | `remotion/` | Remotion project: the animated branded video template (`src/ProductShort.tsx`) |
 | `vendor/MoneyPrinterTurbo` | Voiceover, subtitles, and the fallback video engine (submodule) |
+| `hyperframes/product-promo/` | HyperFrames template: a 14-second product promo written as HTML + GSAP |
+| `scripts/hyperframes_render.py` | Renders product promos with HyperFrames, one per CSV row |
+| `vendor/hyperframes` | [HyperFrames](https://github.com/heygen-com/hyperframes) source and its agent skills (submodule, tag v0.10.43) |
+| `.claude/skills/` | Links to the HyperFrames core skills, so Claude Code can build and edit HyperFrames videos here |
 
 ## Setup
 
@@ -94,3 +98,33 @@ Set a row's `language` to `en` for an English video.
 git -C vendor/MoneyPrinterTurbo fetch && git -C vendor/MoneyPrinterTurbo checkout <commit>
 git add vendor/MoneyPrinterTurbo && git commit -m "Update MoneyPrinterTurbo"
 ```
+
+## HyperFrames promos
+
+[HyperFrames](https://github.com/heygen-com/hyperframes) (HeyGen, Apache 2.0) renders a
+web page (HTML, CSS and a paused GSAP timeline) to MP4 in headless Chrome, frame by frame.
+It renders locally for free: no HeyGen account or API key is needed for anything here.
+
+The template `hyperframes/product-promo/index.html` declares its text, photo, voice, phone
+and brand colour as HyperFrames variables, so one file makes a video for every product:
+
+```shell
+cd hyperframes && npm install && cd ..           # pinned CLI, needs Node.js 22.19+
+pip install edge-tts                             # free Bangla/English voice
+python3 scripts/fetch_images.py
+python3 scripts/hyperframes_render.py --only super-fresh-premium-basmati-10
+python3 scripts/hyperframes_render.py            # every product
+```
+
+Videos land in `output/hyperframes/`. Edit the design live with
+`cd hyperframes && npm run preview` (it opens HyperFrames Studio in the browser), and
+check it with `npm run check`, which also flags text under the TikTok, Reels and Shorts
+buttons.
+
+Usage telemetry to HeyGen is on by default in the HyperFrames CLI. Our scripts turn it
+off (`HYPERFRAMES_NO_TELEMETRY=1`); when you run `npx hyperframes` yourself, run
+`npx hyperframes telemetry disable` once. HyperFrames' optional paid parts (HeyGen
+avatars, cloud render, premium voice and music models, `hyperframes share`) are not used.
+
+Clone with `--recurse-submodules` (or run `git submodule update --init`) so the
+skills under `.claude/skills/` resolve.

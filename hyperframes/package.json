@@ -1,0 +1,14 @@
+{
+  "name": "super-fresh-hyperframes",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.19.0" },
+  "scripts": {
+    "preview": "HYPERFRAMES_NO_TELEMETRY=1 hyperframes preview product-promo",
+    "check": "HYPERFRAMES_NO_TELEMETRY=1 hyperframes check product-promo",
+    "render": "HYPERFRAMES_NO_TELEMETRY=1 hyperframes render product-promo"
+  },
+  "devDependencies": {
+    "hyperframes": "0.10.43"
+  }
+}

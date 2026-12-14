@@ -1,0 +1,5 @@
+node_modules/
+product-promo/assets/products/
+product-promo/assets/voice/
+product-promo/renders/
+product-promo/.hyperframes/
