@@ -79,6 +79,34 @@ Scripts come from the template in `brand/brand.toml` unless a row has its own
 `script`. To have an AI write them instead, set an LLM provider and key in
 `vendor/MoneyPrinterTurbo/config.toml` and pass `--ai-script`.
 
+## Story ads
+
+A story ad is a short film with illustrated characters, dialogue in several voices,
+sound effects and music, built from one file: `stories/<name>/story.json`. The first one is
+`stories/owner-biryani` (Rina asks her friends for the best biryani rice, buys OWNER 1121
+Extra Long Grain Basmati, cooks, and invites everyone to dinner).
+
+```shell
+pip install edge-tts numpy scipy pillow
+python3 scripts/cutout_white_bg.py photo.webp stories/<name>/assets/owner-bag.png   # product cutout
+python3 scripts/story_build.py owner-biryani     # voices, sound effects, music, timeline
+python3 scripts/story_render.py owner-biryani    # output/owner-biryani.mp4
+python3 scripts/story_render.py owner-biryani --stills 5,30,60   # check a few frames first
+```
+
+- **Characters** are drawn in code (`remotion/src/story/Character.tsx`), one fixed design per
+  person, so they look the same in every scene. Mouths open with the loudness of that
+  character's own voice line, frame by frame, and eyes blink.
+- **Voices**: each character in `story.json` has an Edge TTS voice plus a pitch and speed.
+  There are four Bengali voices (bn-BD Nabanita and Pradeep, bn-IN Tanishaa and Bashkar);
+  pitch and speed make the different characters. A line's `say` field is what is spoken
+  (for example "ওনার ইলেভেন টোয়েন্টি ওয়ান") when it differs from the caption `text`.
+- **Sound effects and music** are synthesized by `scripts/story_sounds.py`, so they need no
+  license. Each scene lists its cues (`sfx`) at a time or tied to a line.
+- **Sync**: `story_build.py` places every line and cue on one timeline and mixes one audio
+  track; the video reads the same timeline, so captions, mouths and props change on the
+  frame the sound does.
+
 ## Bangla voiceover
 
 Videos are in Bangla by default (`default_language` in `brand/brand.toml`), read by

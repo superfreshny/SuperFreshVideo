@@ -1,0 +1,437 @@
+{
+ "title": "Owner 1121 Basmati: Rina's Biryani",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "characters": {
+  "rina": {
+   "name": "রিনা",
+   "role": "Main character, home cook",
+   "voice": "bn-BD-NabanitaNeural",
+   "pitch": "+0Hz",
+   "rate": "+0%"
+  },
+  "mitu": {
+   "name": "মিতু",
+   "role": "Friend",
+   "voice": "bn-IN-TanishaaNeural",
+   "pitch": "+0Hz",
+   "rate": "+6%"
+  },
+  "sathi": {
+   "name": "সাথী",
+   "role": "Friend, young and bubbly",
+   "voice": "bn-BD-NabanitaNeural",
+   "pitch": "+28Hz",
+   "rate": "+12%"
+  },
+  "nadia": {
+   "name": "নাদিয়া",
+   "role": "Friend, calm",
+   "voice": "bn-IN-TanishaaNeural",
+   "pitch": "-18Hz",
+   "rate": "-6%"
+  },
+  "lipi": {
+   "name": "লিপি আপা",
+   "role": "Elder friend",
+   "voice": "bn-BD-NabanitaNeural",
+   "pitch": "-28Hz",
+   "rate": "-12%"
+  },
+  "rafi": {
+   "name": "রাফি",
+   "role": "Friend",
+   "voice": "bn-BD-PradeepNeural",
+   "pitch": "+0Hz",
+   "rate": "+4%"
+  },
+  "sumon": {
+   "name": "সুমন",
+   "role": "Friend",
+   "voice": "bn-IN-BashkarNeural",
+   "pitch": "+0Hz",
+   "rate": "+0%"
+  },
+  "arif": {
+   "name": "আরিফ",
+   "role": "Friend, young and loud",
+   "voice": "bn-BD-PradeepNeural",
+   "pitch": "+22Hz",
+   "rate": "+12%"
+  },
+  "jashim": {
+   "name": "জসিম",
+   "role": "Supermarket helper",
+   "voice": "bn-IN-BashkarNeural",
+   "pitch": "+20Hz",
+   "rate": "+8%"
+  },
+  "karim": {
+   "name": "করিম ভাই",
+   "role": "Cashier, older",
+   "voice": "bn-IN-BashkarNeural",
+   "pitch": "-22Hz",
+   "rate": "-10%"
+  },
+  "narrator": {
+   "name": "ঘোষক",
+   "role": "Announcer (voice only)",
+   "voice": "bn-BD-PradeepNeural",
+   "pitch": "-30Hz",
+   "rate": "-8%"
+  }
+ },
+ "scenes": [
+  {
+   "id": "craving",
+   "place": "living room",
+   "lines": [
+    {
+     "who": "rina",
+     "text": "আহা! আজ খুব বিরিয়ানি খেতে মন চাইছে।"
+    },
+    {
+     "who": "rina",
+     "text": "কিন্তু ভালো বিরিয়ানির আসল রহস্য তো চাল। কোন চালটা নেব?"
+    }
+   ],
+   "lead": 0.9,
+   "tail": 0.7,
+   "sfx": [
+    {
+     "name": "pop",
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "id": "call",
+   "place": "group video call",
+   "lines": [
+    {
+     "who": "rina",
+     "text": "এই শোনো সবাই! বিরিয়ানির জন্য সবচেয়ে ভালো চাল কোনটা?"
+    },
+    {
+     "who": "mitu",
+     "text": "অবশ্যই OWNER 1121 এক্সট্রা লং বাসমতি!",
+     "say": "অবশ্যই ওনার ইলেভেন টোয়েন্টি ওয়ান এক্সট্রা লং বাসমতি!"
+    },
+    {
+     "who": "sathi",
+     "text": "OWNER! দানা লম্বা, একদম ঝরঝরে।",
+     "say": "ওনার! দানা লম্বা, একদম ঝরঝরে।"
+    },
+    {
+     "who": "nadia",
+     "text": "আমিও OWNER দিয়েই রাঁধি। একদম পারফেক্ট।",
+     "say": "আমিও ওনার দিয়েই রাঁধি। একদম পারফেক্ট।"
+    },
+    {
+     "who": "lipi",
+     "text": "চোখ বন্ধ করে OWNER নিয়ে নে, রিনা।",
+     "say": "চোখ বন্ধ করে ওনার নিয়ে নে, রিনা।"
+    },
+    {
+     "who": "rafi",
+     "text": "OWNER 1121, এর কোনো তুলনা নেই!",
+     "say": "ওনার ইলেভেন টোয়েন্টি ওয়ান, এর কোনো তুলনা নেই!"
+    },
+    {
+     "who": "sumon",
+     "text": "সুগন্ধটা একবার পেলে আর ভুলবি না।"
+    },
+    {
+     "who": "arif",
+     "text": "এক্সট্রা লং গ্রেইন! OWNER-ই সেরা!",
+     "say": "এক্সট্রা লং গ্রেইন! ওনারই সেরা!"
+    },
+    {
+     "who": "rina",
+     "text": "সবাই এক কথা! ঠিক আছে, আজ OWNER-ই আনব।",
+     "say": "সবাই এক কথা! ঠিক আছে, আজ ওনারই আনব।"
+    }
+   ],
+   "lead": 2.0,
+   "tail": 0.7,
+   "gap": 0.25,
+   "sfx": [
+    {
+     "name": "ring",
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "id": "walk",
+   "place": "street to the supermarket",
+   "lines": [
+    {
+     "who": "rina",
+     "text": "চলি, সুপারমার্কেটে যাই।"
+    }
+   ],
+   "lead": 1.2,
+   "tail": 2.4,
+   "min": 5.5,
+   "sfx": [
+    {
+     "name": "footsteps",
+     "at": 0,
+     "loop": true
+    },
+    {
+     "name": "birds",
+     "at": 0.3
+    },
+    {
+     "name": "horn",
+     "at": 3.4
+    }
+   ]
+  },
+  {
+   "id": "shelf",
+   "place": "supermarket rice aisle",
+   "lines": [
+    {
+     "who": "jashim",
+     "text": "আপা, কী খুঁজছেন?"
+    },
+    {
+     "who": "rina",
+     "text": "OWNER 1121 এক্সট্রা লং বাসমতি আছে?",
+     "say": "ওনার ইলেভেন টোয়েন্টি ওয়ান এক্সট্রা লং বাসমতি আছে?"
+    },
+    {
+     "who": "jashim",
+     "text": "অবশ্যই! এই যে, এই তাকে।"
+    },
+    {
+     "who": "rina",
+     "text": "পেয়ে গেছি!"
+    }
+   ],
+   "lead": 1.3,
+   "tail": 0.9,
+   "sfx": [
+    {
+     "name": "doorchime",
+     "at": 0.1
+    },
+    {
+     "name": "pop",
+     "line": 3,
+     "offset": -0.1
+    }
+   ]
+  },
+  {
+   "id": "checkout",
+   "place": "supermarket checkout",
+   "lines": [
+    {
+     "who": "karim",
+     "text": "OWNER বাসমতি? দারুণ পছন্দ, আপা।",
+     "say": "ওনার বাসমতি? দারুণ পছন্দ, আপা।"
+    },
+    {
+     "who": "rina",
+     "text": "এই নিন টাকা।"
+    },
+    {
+     "who": "karim",
+     "text": "ধন্যবাদ, আবার আসবেন!"
+    }
+   ],
+   "lead": 0.8,
+   "tail": 0.7,
+   "sfx": [
+    {
+     "name": "beep",
+     "at": 0.2
+    },
+    {
+     "name": "kaching",
+     "line": 1,
+     "offset": "end",
+     "extra_gap": 1.0
+    }
+   ]
+  },
+  {
+   "id": "cook",
+   "place": "home kitchen",
+   "lines": [
+    {
+     "who": "rina",
+     "text": "চাল ধুয়ে, মশলা দিয়ে... এবার দমে বসাই।"
+    }
+   ],
+   "lead": 1.6,
+   "tail": 2.6,
+   "min": 6.5,
+   "sfx": [
+    {
+     "name": "pour",
+     "at": 0.2
+    },
+    {
+     "name": "sizzle",
+     "at": 1.2,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "id": "aroma",
+   "place": "home kitchen, lid opens",
+   "lines": [
+    {
+     "who": "rina",
+     "text": "আহা! কী সুগন্ধ! এই গন্ধের তো প্রেমে পড়ে গেলাম!"
+    }
+   ],
+   "lead": 1.4,
+   "tail": 1.4,
+   "sfx": [
+    {
+     "name": "lid",
+     "at": 0.3
+    },
+    {
+     "name": "sparkle",
+     "at": 0.8
+    },
+    {
+     "name": "sizzle",
+     "at": 0,
+     "loop": true,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "id": "invite",
+   "place": "home kitchen, phone call",
+   "lines": [
+    {
+     "who": "rina",
+     "text": "সবাই চলে এসো! আজ আমার বাসায় বিরিয়ানি!"
+    },
+    {
+     "who": "mitu",
+     "text": "আসছি এখনই!"
+    }
+   ],
+   "lead": 0.7,
+   "tail": 0.5,
+   "sfx": [
+    {
+     "name": "tap",
+     "at": 0.15
+    },
+    {
+     "name": "pop",
+     "line": 1,
+     "offset": -0.05
+    }
+   ]
+  },
+  {
+   "id": "arrive",
+   "place": "front door",
+   "lines": [
+    {
+     "who": "rafi",
+     "text": "গন্ধ তো রাস্তা থেকেই পাচ্ছি!"
+    }
+   ],
+   "lead": 1.8,
+   "tail": 0.8,
+   "sfx": [
+    {
+     "name": "doorbell",
+     "at": 0.1
+    },
+    {
+     "name": "dooropen",
+     "at": 1.2
+    }
+   ]
+  },
+  {
+   "id": "dinner",
+   "place": "dining table",
+   "lines": [
+    {
+     "who": "nadia",
+     "text": "প্রতিটা দানা কত লম্বা আর ঝরঝরে!"
+    },
+    {
+     "who": "sumon",
+     "text": "একদম রেস্টুরেন্টের মতো!"
+    },
+    {
+     "who": "lipi",
+     "text": "রিনা, তুই তো জাদু করে ফেলেছিস।"
+    },
+    {
+     "who": "rina",
+     "text": "জাদু না আপা, OWNER চালের গুণ!",
+     "say": "জাদু না আপা, ওনার চালের গুণ!"
+    },
+    {
+     "who": "sathi",
+     "text": "OWNER মানেই সেরা বিরিয়ানি!",
+     "say": "ওনার মানেই সেরা বিরিয়ানি!"
+    },
+    {
+     "who": "arif",
+     "text": "আরেক প্লেট দাও তো!"
+    }
+   ],
+   "lead": 1.4,
+   "tail": 1.2,
+   "sfx": [
+    {
+     "name": "clinks",
+     "at": 0.2,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "id": "endcard",
+   "place": "ad end card",
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "OWNER 1121 এক্সট্রা লং গ্রেইন বাসমতি রাইস।",
+     "say": "ওনার ইলেভেন টোয়েন্টি ওয়ান এক্সট্রা লং গ্রেইন বাসমতি রাইস।"
+    },
+    {
+     "who": "narrator",
+     "text": "এখন পাওয়া যাচ্ছে আপনার নিকটস্থ সুপারমার্কেটে।"
+    }
+   ],
+   "lead": 0.9,
+   "tail": 2.2,
+   "min": 7.5,
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0.0
+    },
+    {
+     "name": "sparkle",
+     "at": 0.6
+    }
+   ]
+  }
+ ],
+ "line_gap": 0.35
+}

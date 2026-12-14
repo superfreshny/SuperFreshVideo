@@ -1,5 +1,6 @@
 import { Composition } from "remotion";
 import { ProductShort, type ProductShortProps } from "./ProductShort";
+import { StoryAd, storyAdDuration, type StoryAdProps } from "./story/StoryAd";
 
 const FPS = 30;
 
@@ -25,7 +26,10 @@ const defaultProps: ProductShortProps = {
   endCardSeconds: 3,
 };
 
+const storyDefaults: StoryAdProps = { timeline: null, phone: "(929) 438-1198", website: "superfreshusa.com" };
+
 export const RemotionRoot: React.FC = () => (
+  <>
   <Composition
     id="ProductShort"
     component={ProductShort}
@@ -38,4 +42,16 @@ export const RemotionRoot: React.FC = () => (
       durationInFrames: Math.max(1, Math.round(props.durationInSeconds * FPS)),
     })}
   />
+  {/* Story ads: scripts/story_render.py passes the timeline written by story_build.py. */}
+  <Composition
+    id="StoryAd"
+    component={StoryAd}
+    width={1080}
+    height={1920}
+    fps={FPS}
+    durationInFrames={150}
+    defaultProps={storyDefaults}
+    calculateMetadata={({ props }) => ({ durationInFrames: storyAdDuration(props.timeline, FPS) })}
+  />
+  </>
 );
