@@ -88,6 +88,15 @@ script (`name_bn`, `tagline_bn`, `pack_bn`), and the phone number is spoken digi
 digit in Bangla. Subtitles use Noto Sans Bengali from `brand/fonts/`.
 Set a row's `language` to `en` for an English video.
 
+## Claude Code skills
+
+`.claude/skills/` holds two skills that Claude Code loads when working in this repo:
+
+| Skill | Use it for |
+| --- | --- |
+| `bangla-product-short-script` | Writing `name_bn`, `tagline_bn`, `pack_bn` and post captions; `scripts/script_fit.py` checks each row's voiceover length and wording |
+| `super-fresh-motion` | House rules and tuned motion recipes for the Remotion template, and checking renders |
+
 ## Updating the engine
 
 ```shell
