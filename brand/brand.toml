@@ -1,0 +1,37 @@
+# Super Fresh brand settings used by scripts/build_manifest.py and scripts/brand_overlay.py.
+
+[brand]
+name = "Super Fresh"
+phone = "(929) 438-1198"
+website = "superfreshusa.com"
+primary_color = "#E1306C"   # Super Fresh pink, from superfreshusa.com
+text_color = "#FFFFFF"
+logo = "brand/logo.png"     # optional; add a transparent PNG here to show it on every video
+
+[video]
+aspect = "9:16"             # vertical for TikTok, Reels and YouTube Shorts
+clip_duration = 4           # seconds each product photo stays on screen
+image_motion = "zoom"       # slow zoom on still photos
+bgm_volume = 0.15
+font_size = 64
+subtitle_position = "bottom"
+
+[voices]
+en = "en-US-AriaNeural-Female"
+bn = "bn-BD-NabanitaNeural-Female"   # Bangladeshi Bangla; male: bn-BD-PradeepNeural-Male
+
+[fonts]
+# Font files from vendor/MoneyPrinterTurbo/resource/fonts.
+en = "BeVietnamPro-Bold.ttf"
+# Bangla subtitles need a font with Bengali glyphs (e.g. Noto Sans Bengali Bold).
+# Put the .ttf in vendor/MoneyPrinterTurbo/resource/fonts and name it here.
+bn = ""
+
+[cta]
+en = "Wholesale available. Call or WhatsApp {phone}."
+bn = "পাইকারি দামে পাওয়া যায়। কল বা হোয়াটসঅ্যাপ করুন {phone}।"
+
+[script_template]
+# Used when a product row has no script of its own. {cta} is filled from [cta].
+en = "{brand} {name}. {tagline} Find it in the {category} aisle at stores across Queens and the Bronx. {cta}"
+bn = "{brand} {name}। {tagline} {cta}"
